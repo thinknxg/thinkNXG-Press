@@ -1,0 +1,1442 @@
+import { Badge, createListResource, LoadingIndicator } from 'frappe-ui'
+import { defineAsyncComponent, h } from 'vue'
+import { toast } from 'vue-sonner'
+import ArrowLeftRightIcon from '~icons/lucide/arrow-left-right'
+import AddDomainDialog from '../components/AddDomainDialog.vue'
+import GenericDialog from '../components/GenericDialog.vue'
+import ObjectList from '../components/ObjectList.vue'
+import SiteActions from '../components/SiteActions.vue'
+import { getTeam, switchToTeam } from '../data/team'
+import router from '../router'
+import { getRunningJobs } from '../utils/agentJob'
+import { confirmDialog, icon, renderDialog } from '../utils/components'
+import { isMobile } from '../utils/device'
+import { date, escapeHtml } from '../utils/format'
+import {
+	planChangeCell,
+	planPrice,
+	sitePlanCompute,
+	sitePlanStorage,
+} from '../utils/planChange'
+import { getDocResource } from '../utils/resource'
+import { openInNewTab } from '../utils/site'
+import { getToastErrorMessage } from '../utils/toast'
+import { getFrappeUpdateBanner, getUpsellBanner } from './common'
+import { getAppsTab } from './common/apps'
+import { getBackupsTab } from './site/backups'
+
+// prefilled so only the ticket id has to be typed; on its own it is not a reason
+const LOGIN_REASON_PREFIX = 'Investigating '
+
+// A scheduled action runs as Administrator, which means nothing to a customer.
+// Site.get_archival_details does the same for the banner.
+function getActorName(owner) {
+	return owner === 'Administrator' ? 'Frappe Cloud' : owner
+}
+
+// The banner names who and when; the Activity tab carries the reason and the rest.
+function getArchivalMessage(site) {
+	const details = site.archival_details
+	if (!details) return 'This site is archived. It cannot be used again.'
+
+	return `Archived by ${escapeHtml(details.archived_by)} on ${date(
+		details.archived_on,
+		'LLL',
+	)}`
+}
+
+function jobLink(site, job, text) {
+	if (!job) return text
+	return `<a href="/dashboard/sites/${site.doc.name}/insights/jobs/${job}" class="underline" target="_blank">${text}</a>`
+}
+
+function canRestoreTables(site) {
+	// Only a logical backup of a migrate update makes the dump that the restore reads
+	return (
+		site.doc?.fatal_site_update &&
+		site.doc?.status === 'Broken' &&
+		site.doc?.fatal_update?.deploy_type === 'Migrate' &&
+		site.doc?.fatal_update?.backup_type === 'Logical'
+	)
+}
+
+function confirmRestoreTables(site) {
+	confirmDialog({
+		title: 'Restore Tables',
+		message: `The ${jobLink(site, site.doc?.fatal_update?.update_job, 'last update')} failed and the ${jobLink(site, site.doc?.fatal_update?.recover_job, 'automatic recovery')} could not restore the tables.<br><br>Re-attempt the recovery manually?<br><br>The site database goes back to <b>${date(site.doc?.fatal_update?.update_start, 'lll')}</b>, when the last update started. <b>Any data written to the site after that time is lost.</b> You cannot undo this.`,
+		primaryAction: {
+			label: 'Restore Tables',
+		},
+		onSuccess({ hide }) {
+			if (site.restoreTables.loading) return
+			toast.promise(site.restoreTables.submit(), {
+				loading: 'Starting table restore...',
+				success: () => {
+					hide()
+					return 'Table restore started'
+				},
+				error: (e) => getToastErrorMessage(e),
+			})
+		},
+	})
+}
+
+export default {
+	doctype: 'Site',
+	whitelistedMethods: {
+		activate: 'activate',
+		addDomain: 'add_domain',
+		archive: 'archive',
+		backup: 'schedule_backup',
+		clearSiteCache: 'clear_site_cache',
+		deactivate: 'deactivate',
+		disableReadWrite: 'disable_read_write',
+		enableReadWrite: 'enable_read_write',
+		installApp: 'install_app',
+		uninstallApp: 'uninstall_app',
+		migrate: 'migrate',
+		moveToBench: 'move_to_bench',
+		moveToGroup: 'move_to_group',
+		loginAsAdmin: 'login_as_admin',
+		loginAsTeam: 'login_as_team',
+		isSetupWizardComplete: 'is_setup_wizard_complete',
+		reinstall: 'reinstall',
+		restoreTables: 'restore_tables',
+		removeDomain: 'remove_domain',
+		redirectToPrimary: 'set_redirect',
+		removeRedirect: 'unset_redirect',
+		setPrimaryDomain: 'set_host_name',
+		fetchCertificate: 'fetch_certificate',
+		restoreSite: 'restore_site',
+		restoreSiteFromFiles: 'restore_site_from_files',
+		restoreSiteFromPhysicalBackup: 'restore_site_from_physical_backup',
+		scheduleUpdate: 'schedule_update',
+		editScheduledUpdate: 'edit_scheduled_update',
+		cancelUpdate: 'cancel_scheduled_update',
+		getAutoUpdateWindow: 'get_auto_update_window',
+		setPlan: 'set_plan',
+		updateConfig: 'update_config',
+		deleteConfig: 'delete_config',
+		sendTransferRequest: 'send_change_team_request',
+		cancelTransferRequest: 'cancel_change_team_request',
+		addTag: 'add_resource_tag',
+		removeTag: 'remove_resource_tag',
+		getBackupDownloadLink: 'get_backup_download_link',
+		getBackupSchedule: 'get_backup_schedule',
+		updateBackupSchedule: 'update_backup_schedule',
+		fetchDatabaseTableSchemas: 'fetch_database_table_schemas',
+		fetchSitesDataForExport: 'fetch_sites_data_for_export',
+	},
+	list: {
+		route: '/sites',
+		title: 'Sites',
+		component: () => import('../pages/sites/list/Page.vue'),
+	},
+	detail: {
+		titleField: 'name',
+		route: '/sites/:name',
+		statusBadge({ documentResource: site }) {
+			return { label: site.doc.status }
+		},
+		banner({ documentResource: site }) {
+			if (canRestoreTables(site)) {
+				return {
+					title:
+						'The last update failed and the tables could not be restored. The site stays broken until you <b>Restore Tables</b>.',
+					type: 'error',
+				}
+			}
+			if (site.doc.fatal_site_update && site.doc.status === 'Broken') {
+				return {
+					title:
+						'The last update failed and the site could not be recovered. Contact support to bring it back.',
+					type: 'error',
+				}
+			}
+			if (site.doc.status === 'Archived') {
+				return { title: getArchivalMessage(site.doc), type: 'info' }
+			}
+			return getFrappeUpdateBanner(site.doc, 'This site')
+		},
+		breadcrumbs({ items, documentResource: site }) {
+			let breadcrumbs = []
+			let $team = getTeam()
+			let siteCrumb = {
+				label: site.doc.host_name || site.doc?.name,
+				route: `/sites/${site.doc?.name}`,
+			}
+
+			if (
+				(site.doc.server_team == $team.doc?.name &&
+					site.doc.group_team == $team.doc?.name) ||
+				$team.doc?.is_desk_user ||
+				$team.doc?.is_support_agent
+			) {
+				breadcrumbs.push({
+					label: site.doc?.server_title || site.doc?.server,
+					route: `/servers/${site.doc?.server}`,
+				})
+			}
+			if (
+				site.doc.group_team == $team.doc?.name ||
+				$team.doc?.is_desk_user ||
+				$team.doc?.is_support_agent
+			) {
+				breadcrumbs.push(
+					{
+						label: site.doc?.group_title,
+						route: `/groups/${site.doc?.group}`,
+					},
+					siteCrumb,
+				)
+			} else {
+				breadcrumbs.push(...items.slice(0, -1), siteCrumb)
+			}
+			return breadcrumbs
+		},
+		tabs: [
+			{
+				label: 'Overview',
+				icon: icon('home'),
+				route: 'overview',
+				type: 'Component',
+				condition: (site) => site.doc?.status !== 'Archived',
+				component: defineAsyncComponent(
+					() => import('../components/SiteOverview.vue'),
+				),
+				props: (site) => {
+					return { site: site.doc?.name }
+				},
+			},
+			{
+				label: 'Insights',
+				icon: icon('bar-chart-2'),
+				route: 'insights',
+				type: 'Component',
+				condition: (site) => site.doc?.status !== 'Archived',
+				redirectTo: 'Site Analytics',
+				childrenRoutes: [
+					'Site Jobs',
+					'Site Job',
+					'Site Logs',
+					'Site Log',
+					'Site Analytics',
+					'Site Performance Reports',
+					'Site Performance Request Logs',
+					'Site Performance Slow Queries',
+					'Site Performance Process List',
+					'Site Performance Request Log',
+					'Site Performance Nginx Logs',
+					'Site Performance Deadlock Report',
+				],
+				nestedChildrenRoutes: [
+					{
+						name: 'Site Analytics',
+						path: 'analytics',
+						component: () => import('../components/site/SiteAnalytics.vue'),
+					},
+					{
+						name: 'Site Jobs',
+						path: 'jobs',
+						component: () => import('../components/site/SiteJobs.vue'),
+					},
+					{
+						name: 'Site Job',
+						path: 'jobs/:id',
+						component: () => import('../pages/JobPage.vue'),
+					},
+					{
+						name: 'Site Logs',
+						path: 'logs/:type?',
+						component: () => import('../components/site/SiteLogs.vue'),
+					},
+					{
+						name: 'Site Log',
+						path: 'logs/view/:logName',
+						component: () => import('../pages/LogPage.vue'),
+					},
+					{
+						name: 'Site Performance Reports',
+						path: 'performance',
+						component: () =>
+							import('../components/site/performance/SitePerformance.vue'),
+					},
+					{
+						name: 'Site Performance Slow Queries',
+						path: 'performance/slow-queries',
+						component: () =>
+							import('../components/site/performance/SiteSlowQueries.vue'),
+					},
+					{
+						name: 'Site Performance Process List',
+						path: 'performance/process-list',
+						component: () =>
+							import('../components/site/performance/SiteProcessList.vue'),
+					},
+					{
+						name: 'Site Performance Request Logs',
+						path: 'performance/request-log',
+						component: () =>
+							import('../components/site/performance/SiteRequestLogs.vue'),
+					},
+					{
+						name: 'Site Performance Nginx Logs',
+						path: 'performance/nginx-log',
+						component: () =>
+							import('../components/site/performance/SiteNginxLogs.vue'),
+					},
+					{
+						name: 'Site Performance Deadlock Report',
+						path: 'performance/deadlock-report',
+						component: () =>
+							import('../components/site/performance/SiteDeadlockReport.vue'),
+					},
+				],
+				component: defineAsyncComponent(
+					() => import('../components/site/SiteInsights.vue'),
+				),
+				props: (site) => {
+					return { site: site.doc?.name }
+				},
+			},
+			getAppsTab(true),
+			{
+				label: 'Domains',
+				icon: icon('external-link'),
+				route: 'domains',
+				type: 'list',
+				condition: (site) => {
+					return site.doc?.status !== 'Archived'
+				},
+				list: {
+					doctype: 'Site Domain',
+					fields: ['redirect_to_primary'],
+					filters: (site) => {
+						return { site: site.doc?.name }
+					},
+					columns: [
+						{
+							label: 'Domain',
+							fieldname: 'domain',
+						},
+						{
+							label: 'Status',
+							fieldname: 'status',
+							type: 'Badge',
+						},
+						{
+							label: 'Primary',
+							fieldname: 'primary',
+							type: 'Icon',
+							Icon(value) {
+								return value ? 'check' : ''
+							},
+						},
+						{
+							label: 'DNS Type',
+							fieldname: 'dns_type',
+							type: 'Badge',
+						},
+					],
+					banner({ documentResource: site }) {
+						if (site.doc.broken_domain_error) {
+							return {
+								title:
+									'There was an error fetching an https certificate for your domain.',
+								type: 'error',
+								button: {
+									label: 'View Error',
+									variant: 'outline',
+									onClick() {
+										renderDialog(
+											h(
+												GenericDialog,
+												{
+													options: {
+														title: 'Error fetching certificate',
+														size: 'xl',
+													},
+												},
+												{
+													default: () => {
+														return h('pre', {
+															class:
+																'whitespace-pre-wrap text-sm rounded border-2 p-3 border-outline-gray-1 bg-surface-gray-2',
+															innerHTML: site.doc.broken_domain_error,
+														})
+													},
+												},
+											),
+										)
+									},
+								},
+							}
+						} else {
+							return null
+						}
+					},
+					primaryAction({ listResource: domains, documentResource: site }) {
+						return {
+							label: 'Add Domain',
+							slots: {
+								prefix: icon('plus'),
+							},
+							onClick() {
+								renderDialog(
+									h(AddDomainDialog, {
+										site: site.doc,
+										onDomainAdded() {
+											domains.reload()
+										},
+									}),
+								)
+							},
+						}
+					},
+					rowActions({ row, listResource: domains, documentResource: site }) {
+						return [
+							{
+								label: 'Remove',
+								condition: () => row.domain !== site.doc?.name,
+								onClick() {
+									confirmDialog({
+										title: `Remove Domain`,
+										message: `Are you sure you want to remove the domain <b>${row.domain}</b> from the site <b>${site.doc?.name}</b>?`,
+										onSuccess({ hide }) {
+											if (site.removeDomain.loading) return
+											toast.promise(
+												site.removeDomain.submit({
+													domain: row.domain,
+												}),
+												{
+													loading: 'Removing domain...',
+													success: () => {
+														hide()
+														return 'Domain removed'
+													},
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+							{
+								label: 'Set Primary',
+								condition: () => !row.primary && row.status === 'Active',
+								onClick() {
+									confirmDialog({
+										title: `Set Primary Domain`,
+										message: `Are you sure you want to set the domain <b>${row.domain}</b> as the primary domain for the site <b>${site.doc?.name}</b>?`,
+										onSuccess({ hide }) {
+											if (site.setPrimaryDomain.loading) return
+											toast.promise(
+												site.setPrimaryDomain.submit({
+													domain: row.domain,
+												}),
+												{
+													loading: 'Setting primary domain...',
+													success: () => {
+														hide()
+														return 'Primary domain set'
+													},
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+							{
+								label: 'Redirect to Primary',
+								condition: () =>
+									!row.primary &&
+									!row.redirect_to_primary &&
+									row.status === 'Active',
+								onClick() {
+									confirmDialog({
+										title: `Redirect Domain`,
+										message: `Are you sure you want to redirect the domain <b>${row.domain}</b> to the primary domain of the site <b>${site.doc?.host_name}</b>?`,
+										onSuccess({ hide }) {
+											if (site.redirectToPrimary.loading) return
+											toast.promise(
+												site.redirectToPrimary.submit({
+													domain: row.domain,
+												}),
+												{
+													loading: 'Redirecting domain...',
+													success: () => {
+														hide()
+														return 'Domain redirected'
+													},
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+							{
+								label: 'Remove Redirect',
+								condition: () =>
+									!row.primary &&
+									row.redirect_to_primary &&
+									row.status === 'Active',
+								onClick() {
+									confirmDialog({
+										title: `Remove Redirect`,
+										message: `Are you sure you want to remove the redirect from the domain <b>${row.domain}</b> to the primary domain of the site <b>${site.doc?.host_name}</b>?`,
+										onSuccess({ hide }) {
+											if (site.removeRedirect.loading) return
+											toast.promise(
+												site.removeRedirect.submit({
+													domain: row.domain,
+												}),
+												{
+													loading: 'Removing redirect...',
+													success: () => {
+														hide()
+														return 'Redirect removed'
+													},
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+							{
+								label: 'Fetch Certificate',
+								condition: () =>
+									row.status === 'Broken' &&
+									site.doc.broken_domain_error &&
+									site.doc.tls_cert_retry_count < 8,
+								onClick() {
+									confirmDialog({
+										title: `Fetch Certificate`,
+										message: `Are you sure you want to retry fetching the certificate for the domain <b>${row.domain}</b>?<br><br>
+													<b>Note:</b> This action is rate limited. Please allow some time for dns changes (if any) to propagate before retrying.`,
+										onSuccess({ hide }) {
+											if (site.fetchCertificate.loading) return
+											toast.promise(
+												site.fetchCertificate.submit({
+													domain: row.domain,
+												}),
+												{
+													loading: 'Fetching certificate...',
+													success: () => {
+														hide()
+														return 'Certificate fetch scheduled. Please wait a few minutes.'
+													},
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+						]
+					},
+				},
+			},
+			getBackupsTab(),
+			{
+				label: 'Site Config',
+				icon: icon('settings'),
+				route: 'site-config',
+				type: 'list',
+				condition: (site) => {
+					return site.doc?.status !== 'Archived'
+				},
+				list: {
+					doctype: 'Site Config',
+					filters: (site) => {
+						return { parent: site.doc?.name, parenttype: 'Site' }
+					},
+					fields: ['name'],
+					pageLength: 999,
+					orderBy: 'creation desc',
+					columns: [
+						{
+							label: 'Config Name',
+							fieldname: 'key',
+							width: 1,
+							format(value, row) {
+								if (row.title) {
+									return `${row.title} (${row.key})`
+								}
+								return row.key
+							},
+						},
+						{
+							label: 'Config Value',
+							fieldname: 'value',
+							class: 'font-mono',
+							width: 2,
+						},
+						{
+							label: 'Type',
+							fieldname: 'type',
+							type: 'Badge',
+							width: '100px',
+						},
+					],
+					primaryAction({ listResource: configs, documentResource: site }) {
+						return {
+							label: 'Add Config',
+							slots: {
+								prefix: icon('plus'),
+							},
+							onClick() {
+								let ConfigEditorDialog = defineAsyncComponent(
+									() => import('../components/ConfigEditorDialog.vue'),
+								)
+								renderDialog(
+									h(ConfigEditorDialog, {
+										site: site.doc?.name,
+										onSuccess() {
+											configs.reload()
+										},
+									}),
+								)
+							},
+						}
+					},
+					secondaryAction({ listResource: configs }) {
+						return {
+							label: 'Preview',
+							slots: {
+								prefix: icon('eye'),
+							},
+							onClick() {
+								let ConfigPreviewDialog = defineAsyncComponent(
+									() => import('../components/ConfigPreviewDialog.vue'),
+								)
+								renderDialog(
+									h(ConfigPreviewDialog, {
+										configs: configs.data,
+									}),
+								)
+							},
+						}
+					},
+					rowActions({ row, listResource: configs, documentResource: site }) {
+						return [
+							{
+								label: 'Edit',
+								onClick() {
+									let ConfigEditorDialog = defineAsyncComponent(
+										() => import('../components/ConfigEditorDialog.vue'),
+									)
+									renderDialog(
+										h(ConfigEditorDialog, {
+											site: site.doc?.name,
+											config: row,
+											onSuccess() {
+												configs.reload()
+											},
+										}),
+									)
+								},
+							},
+							{
+								label: 'Delete',
+								onClick() {
+									confirmDialog({
+										title: 'Delete Config',
+										message: `Are you sure you want to delete the config <b>${row.key}</b>?`,
+										onSuccess({ hide }) {
+											if (site.deleteConfig.loading) return
+											toast.promise(
+												site.deleteConfig.submit(
+													{ key: row.key },
+													{
+														onSuccess: () => {
+															configs.reload()
+															hide()
+														},
+													},
+												),
+												{
+													loading: 'Deleting config...',
+													success: () => `Config ${row.key} removed`,
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+						]
+					},
+				},
+			},
+			{
+				label: 'Migrations',
+				icon: icon(ArrowLeftRightIcon),
+				route: 'migrations',
+				type: 'list',
+				condition: (site) => {
+					return site.doc?.status !== 'Archived'
+				},
+				childrenRoutes: ['Site Migration'],
+				list: {
+					documentation:
+						'https://docs.frappe.io/cloud/site/site-migrations/introduction-to-site-migration',
+					doctype: 'Site Action',
+					filters: (site) => {
+						return { site: site.doc?.name }
+					},
+					orderBy: 'creation',
+					fields: ['action_type', 'status', 'scheduled_time', 'owner'],
+					columns: [
+						{
+							label: 'Migration',
+							fieldname: 'action_type',
+							width: 1,
+						},
+						{
+							label: 'Status',
+							fieldname: 'status',
+							type: 'Badge',
+							width: 0.6,
+						},
+						{
+							label: 'Created By',
+							fieldname: 'owner',
+						},
+						{
+							label: 'Scheduled At',
+							fieldname: 'scheduled_time',
+							format(value) {
+								return date(value, 'lll')
+							},
+						},
+						// {
+						// 	label: 'Updated On',
+						// 	fieldname: 'updated_on',
+						// 	format(value) {
+						// 		return date(value, 'lll');
+						// 	},
+						// },
+					],
+					route(row) {
+						return {
+							name: 'Site Migration',
+							params: { id: row.name },
+						}
+					},
+					primaryAction({ listResource: backups, documentResource: site }) {
+						return {
+							label: 'Trigger Migration',
+							slots: {
+								prefix: icon('upload-cloud'),
+							},
+							loading: site.backup.loading,
+							onClick() {
+								renderDialog(
+									h(
+										defineAsyncComponent(
+											() => import('../components/site/SiteMigration.vue'),
+										),
+										{
+											site: site.name,
+										},
+									),
+								)
+							},
+						}
+					},
+				},
+			},
+			{
+				label: 'Updates',
+				icon: icon('arrow-up-circle'),
+				route: 'updates',
+				type: 'list',
+				condition: (site) => {
+					return site.doc?.status !== 'Archived'
+				},
+				childrenRoutes: ['Site Update'],
+				list: {
+					doctype: 'Site Update',
+					filters: (site) => {
+						return { site: site.doc?.name }
+					},
+					orderBy: 'creation desc',
+					fields: [
+						'difference',
+						'update_job.end as updated_on',
+						'update_job',
+						'backup_type',
+						'recover_job',
+					],
+					columns: [
+						{
+							label: 'Type',
+							fieldname: 'deploy_type',
+							width: 0.3,
+						},
+						{
+							label: 'Status',
+							fieldname: 'status',
+							type: 'Badge',
+							width: 0.5,
+						},
+						// {
+						// 	label: 'Backup',
+						// 	width: 0.4,
+						// 	type: 'Component',
+						// 	component({ row }) {
+						// 		return h(
+						// 			'div',
+						// 			{
+						// 				class: 'truncate text-base',
+						// 			},
+						// 			row.skipped_backups
+						// 				? 'Skipped'
+						// 				: row.backup_type || 'Logical',
+						// 		);
+						// 	},
+						// },
+						{
+							label: 'Created By',
+							fieldname: 'owner',
+						},
+						{
+							label: 'Scheduled At',
+							fieldname: 'scheduled_time',
+							format(value) {
+								return date(value, 'lll')
+							},
+						},
+						{
+							label: 'Updated On',
+							fieldname: 'updated_on',
+							format(value) {
+								return date(value, 'lll')
+							},
+						},
+					],
+					rowActions({ row, documentResource: site }) {
+						return [
+							{
+								label: 'Edit',
+								condition: () => row.status === 'Scheduled',
+								onClick() {
+									let SiteUpdateDialog = defineAsyncComponent(
+										() => import('../components/SiteUpdateDialog.vue'),
+									)
+									renderDialog(
+										h(SiteUpdateDialog, {
+											site: site.doc?.name,
+											existingUpdate: row.name,
+										}),
+									)
+								},
+							},
+							{
+								label: 'Cancel',
+								condition: () => row.status === 'Scheduled',
+								onClick() {
+									confirmDialog({
+										title: 'Cancel Update',
+										message: `Are you sure you want to cancel the scheduled update?`,
+										onSuccess({ hide }) {
+											if (site.cancelUpdate.loading) return
+											toast.promise(
+												site.cancelUpdate.submit({ site_update: row.name }),
+												{
+													loading: 'Cancelling update...',
+													success: () => {
+														hide()
+														site.reload()
+														return 'Update cancelled'
+													},
+													error: (e) => getToastErrorMessage(e),
+												},
+											)
+										},
+									})
+								},
+							},
+							{
+								label: 'View Job',
+								condition: () =>
+									!['Scheduled', 'Cancelled'].includes(row.status),
+								onClick() {
+									router.push({
+										name: 'Site Update',
+										params: { id: row.name },
+									})
+								},
+							},
+							{
+								label: 'Update Now',
+								condition: () => row.status === 'Scheduled',
+								onClick() {
+									let siteUpdate = getDocResource({
+										doctype: 'Site Update',
+										name: row.name,
+										whitelistedMethods: {
+											updateNow: 'start',
+										},
+									})
+
+									toast.promise(siteUpdate.updateNow.submit(), {
+										loading: 'Updating site...',
+										success: () => {
+											router.push({
+												name: 'Site Update',
+												params: { id: row.name },
+											})
+
+											return 'Site update started'
+										},
+										error: 'Failed to update site',
+									})
+								},
+							},
+							{
+								label: 'View App Changes',
+								onClick() {
+									createListResource({
+										doctype: 'Deploy Candidate Difference App',
+										fields: [
+											'difference.github_diff_url as diff_url',
+											'difference.source_hash as source_hash',
+											'difference.destination_hash as destination_hash',
+											'app.title as app',
+										],
+										filters: {
+											parenttype: 'Deploy Candidate Difference',
+											parent: row.difference,
+										},
+										auto: true,
+										pageLength: 99,
+										onSuccess(data) {
+											if (data?.length) {
+												renderDialog(
+													h(
+														GenericDialog,
+														{
+															options: {
+																title: 'App Changes',
+																size: '2xl',
+															},
+														},
+														{
+															default: () =>
+																h(ObjectList, {
+																	options: {
+																		data: () => data,
+																		columns: [
+																			{
+																				label: 'App',
+																				fieldname: 'app',
+																			},
+																			{
+																				label: 'From',
+																				fieldname: 'source_hash',
+																				type: 'Button',
+																				Button({ row }) {
+																					return {
+																						label:
+																							row.source_tag ||
+																							row.source_hash.slice(0, 7),
+																						variant: 'ghost',
+																						class: 'font-mono',
+																						link: `${
+																							row.diff_url.split('/compare')[0]
+																						}/commit/${row.source_hash}`,
+																					}
+																				},
+																			},
+																			{
+																				label: 'To',
+																				fieldname: 'destination_hash',
+																				type: 'Button',
+																				Button({ row }) {
+																					return {
+																						label:
+																							row.destination_tag ||
+																							row.destination_hash.slice(0, 7),
+																						variant: 'ghost',
+																						class: 'font-mono',
+																						link: `${
+																							row.diff_url.split('/compare')[0]
+																						}/commit/${row.destination_hash}`,
+																					}
+																				},
+																			},
+																			{
+																				label: 'App Changes',
+																				fieldname: 'diff_url',
+																				align: 'right',
+																				type: 'Button',
+																				Button({ row }) {
+																					return {
+																						label: 'View',
+																						variant: 'ghost',
+																						slots: {
+																							prefix: icon('external-link'),
+																						},
+																						link: row.diff_url,
+																					}
+																				},
+																			},
+																		],
+																	},
+																}),
+														},
+													),
+												)
+											} else
+												toast.error(
+													'No app changes found. The current and target benches run the same app versions, so there is nothing to update.',
+												)
+										},
+									})
+								},
+							},
+						]
+					},
+					actions({ documentResource: site }) {
+						if (site.doc.group_public) return []
+
+						return [
+							{
+								label: 'Configure',
+								slots: {
+									prefix: icon('settings'),
+								},
+								onClick() {
+									let ConfigureAutoUpdateDialog = defineAsyncComponent(
+										() =>
+											import(
+												'../components/site/ConfigureAutoUpdateDialog.vue'
+											),
+									)
+
+									renderDialog(
+										h(ConfigureAutoUpdateDialog, {
+											site: site.doc?.name,
+										}),
+									)
+								},
+							},
+						]
+					},
+					extraResource({ listResource: updates }) {
+						const latest = updates?.data?.[0]
+						if (latest?.status !== 'Cancelled') return
+						return {
+							type: 'list',
+							doctype: 'Press Notification',
+							fields: ['message'],
+							filters: {
+								document_type: 'Site Update',
+								document_name: latest.name,
+								// the tab itself opens for support, so the banner must too
+								skip_team_filter_for_system_user_and_support_agent: true,
+							},
+							limit: 1,
+							auto: true,
+						}
+					},
+					banner({ documentResource: site, extraResource: notification }) {
+						const message = notification?.data?.[0]?.message
+						if (message) {
+							return { title: message, type: 'warning' }
+						}
+						const upgrade = site.doc?.scheduled_version_upgrade
+						if (upgrade) {
+							return {
+								title: `A version upgrade to <b>${upgrade.version}</b> is scheduled for <b>${date(
+									upgrade.scheduled_time,
+									'lll',
+								)}</b>. It shows in this list when it starts.`,
+								type: 'gray',
+							}
+						}
+						const bannerTitle =
+							'Your site is currently on a shared bench. Upgrade to a private bench to configure auto updates and <a href="https://frappecloud.com/shared-hosting#benches" class="underline" target="_blank">more</a>.'
+						return getUpsellBanner(site, bannerTitle)
+					},
+				},
+			},
+			{
+				label: 'Actions',
+				icon: icon('sliders'),
+				route: 'actions',
+				type: 'Component',
+				condition: (site) => {
+					return site.doc?.status !== 'Archived'
+				},
+				component: SiteActions,
+				props: (site) => {
+					return { site: site.doc?.name }
+				},
+			},
+
+			{
+				label: 'Activity',
+				icon: icon('activity'),
+				route: 'activity',
+				type: 'list',
+				list: {
+					doctype: 'Site Activity',
+					filters: (site) => {
+						return { site: site.doc?.name }
+					},
+					fields: ['owner', 'job'],
+					orderBy: 'creation desc',
+					route(row) {
+						if (!row.job) return {}
+
+						return {
+							name: 'Site Job',
+							params: { id: row.job },
+						}
+					},
+					columns: [
+						{
+							label: 'Action',
+							fieldname: 'action',
+							format(value, row) {
+								let action = row.action
+								if (action == 'Create') {
+									action = 'Site created'
+								}
+								return `${action} by ${getActorName(row.owner)}`
+							},
+						},
+						{
+							label: 'Description',
+							fieldname: 'reason',
+							class: 'text-ink-gray-6',
+						},
+						{
+							label: '',
+							fieldname: 'creation',
+							type: 'Timestamp',
+							align: 'right',
+						},
+					],
+					filterControls() {
+						return [
+							{
+								type: 'select',
+								label: 'Action',
+								fieldname: 'action',
+								class: !isMobile() ? 'w-52' : '',
+								options: [
+									'',
+									'Activate Site',
+									'Add Domain',
+									'Archive',
+									'Backup',
+									'Create',
+									'Clear Cache',
+									'Deactivate Site',
+									'Disable Database Access',
+									'Drop Offsite Backups',
+									'Enable Database Access',
+									'Install App',
+									'Login as Administrator',
+									'Migrate',
+									'Reinstall',
+									'Restore',
+									'Suspend Site',
+									'Uninstall App',
+									'Unsuspend Site',
+									'Update',
+									'Update Configuration',
+								],
+							},
+						]
+					},
+				},
+			},
+
+			{
+				label: 'Plan History',
+				icon: icon('credit-card'),
+				route: 'plan-history',
+				type: 'list',
+				list: {
+					doctype: 'Site Plan Change',
+					filters: (site) => {
+						return { site: site.doc?.name }
+					},
+					fields: ['from_plan', 'to_plan', 'type', 'timestamp', 'owner'],
+					orderBy: 'timestamp desc',
+					columns: [
+						// Every column is drawn from the plan documents the row carries, so
+						// the fieldname only has to be unique for the column key.
+						{
+							label: 'Price',
+							fieldname: 'price',
+							type: 'Component',
+							width: 1.2,
+							component: planChangeCell(planPrice),
+						},
+						{
+							label: 'Compute',
+							fieldname: 'compute',
+							type: 'Component',
+							width: 1.3,
+							component: planChangeCell(sitePlanCompute),
+						},
+						{
+							label: 'Storage',
+							fieldname: 'storage',
+							type: 'Component',
+							width: 1.2,
+							component: planChangeCell(sitePlanStorage),
+						},
+						{
+							label: 'Type',
+							fieldname: 'type',
+							type: 'Badge',
+							theme(value) {
+								if (value === 'Upgrade') return 'green'
+								if (value === 'Downgrade') return 'red'
+								return 'gray'
+							},
+						},
+						{
+							label: 'Changed By',
+							fieldname: 'owner',
+							class: 'text-ink-gray-6',
+							// An email is the widest thing in the row, and the grid sizes a
+							// column to its content, so it needs a share of its own.
+							width: 1.2,
+						},
+						{
+							label: 'Date',
+							fieldname: 'timestamp',
+							type: 'Timestamp',
+							align: 'right',
+							width: 0.8,
+						},
+					],
+				},
+			},
+		],
+		actions(context) {
+			let { documentResource: site } = context
+			let $team = getTeam()
+			let runningJobs = getRunningJobs({ site: site.doc?.name })
+
+			return [
+				{
+					label: 'Jobs in progress',
+					slots: {
+						prefix: () => h(LoadingIndicator, { class: 'w-4 h-4' }),
+					},
+					condition() {
+						return (
+							runningJobs.filter((job) =>
+								['Pending', 'Running'].includes(job.status),
+							).length > 0
+						)
+					},
+					onClick() {
+						router.push({
+							name: 'Site Jobs',
+							params: { name: site.name },
+						})
+					},
+				},
+				{
+					label: 'Update Available',
+					variant: site.doc?.setup_wizard_complete ? 'solid' : 'subtle',
+					slots: {
+						prefix: icon('alert-circle'),
+					},
+					condition() {
+						return (
+							!canRestoreTables(site) &&
+							!site.doc?.has_scheduled_updates &&
+							site.doc.update_information?.update_available &&
+							['Active', 'Inactive', 'Suspended', 'Broken'].includes(
+								site.doc.status,
+							)
+						)
+					},
+
+					onClick() {
+						let SiteUpdateDialog = defineAsyncComponent(
+							() => import('../components/SiteUpdateDialog.vue'),
+						)
+						renderDialog(h(SiteUpdateDialog, { site: site.doc?.name }))
+					},
+				},
+				{
+					label: 'Update Scheduled',
+					slots: {
+						prefix: icon('calendar'),
+					},
+					condition: () => site.doc?.has_scheduled_updates,
+					onClick() {
+						router.push({
+							name: 'Site Detail Updates',
+							params: { name: site.name },
+						})
+					},
+				},
+				{
+					label: 'Restore Tables',
+					variant: 'solid',
+					slots: {
+						prefix: icon('database'),
+					},
+					condition: () => canRestoreTables(site),
+					onClick: () => confirmRestoreTables(site),
+				},
+				{
+					label: 'Enable Monitoring',
+					slots: {
+						prefix: icon('activity'),
+					},
+					condition: () => site.doc?.is_monitoring_disabled,
+					onClick() {
+						let SiteEnableMonitoringDialog = defineAsyncComponent(
+							() => import('../components/site/SiteEnableMonitoringDialog.vue'),
+						)
+						renderDialog(
+							h(SiteEnableMonitoringDialog, { site: site.doc?.name }),
+						)
+					},
+				},
+				{
+					label: 'Impersonate Site Owner',
+					title: 'Impersonate Site Owner', // for label to pop-up on hover
+					slots: {
+						icon: defineAsyncComponent(async () => {
+							const mod = await import('~icons/lucide/venetian-mask')
+							return {
+								render() {
+									return h(mod.default, { class: 'w-5 h-5' })
+								},
+							}
+						}),
+					},
+					condition: () =>
+						$team.doc?.is_desk_user && site.doc.team !== $team.name,
+					onClick() {
+						switchToTeam(site.doc.team)
+					},
+				},
+				{
+					label: 'Visit Site',
+					slots: {
+						prefix: icon('external-link'),
+					},
+					condition: () =>
+						site.doc.status !== 'Archived' && site.doc?.setup_wizard_complete,
+					onClick() {
+						let siteURL = `https://${site.name}`
+						if (
+							site.doc.version === 'Nightly' ||
+							Number(site.doc.version.split(' ')[1]) >= 15
+						)
+							siteURL += '/apps'
+						window.open(siteURL, '_blank')
+					},
+				},
+				{
+					label: 'Setup Site',
+					slots: {
+						prefix: icon('external-link'),
+					},
+					variant: 'solid',
+					loading: site.loginAsAdmin.loading || site.loginAsTeam.loading,
+					condition: () =>
+						site.doc.status === 'Active' && !site.doc?.setup_wizard_complete,
+					onClick() {
+						const login = site.doc.additional_system_user_created
+							? site.loginAsTeam
+							: site.loginAsAdmin
+						openInNewTab(login.submit({ reason: '' }))
+					},
+				},
+				{
+					label: 'Options',
+					context,
+					options: [
+						{
+							label: 'View in Desk',
+							icon: 'external-link',
+							condition: () => $team.doc?.is_desk_user,
+							onClick: () => {
+								window.open(
+									`${window.location.protocol}//${window.location.host}/app/site/${site.name}`,
+									'_blank',
+								)
+							},
+						},
+						{
+							label: 'Login As Administrator',
+							icon: 'external-link',
+							condition: () => ['Active', 'Broken'].includes(site.doc.status),
+							onClick: () => {
+								confirmDialog({
+									title: 'Login as Administrator',
+									message: `Are you sure you want to login as administrator on the site <b>${site.doc?.name}</b>?`,
+									fields:
+										$team.name !== site.doc.team || $team.doc.is_desk_user
+											? [
+													{
+														label: 'Reason',
+														type: 'textarea',
+														fieldname: 'reason',
+														default: LOGIN_REASON_PREFIX,
+													},
+												]
+											: [],
+									onSuccess: ({ hide, values }) => {
+										const reason = values.reason?.trim()
+										if (
+											(!reason || reason === LOGIN_REASON_PREFIX.trim()) &&
+											($team.name !== site.doc.team || $team.doc.is_desk_user)
+										) {
+											throw new Error(
+												'Reason is required. Enter why you are logging in as Administrator before continuing.',
+											)
+										}
+										return openInNewTab(
+											site.loginAsAdmin.submit({ reason: values.reason }),
+										).then(() => hide())
+									},
+								})
+							},
+						},
+					],
+				},
+			]
+		},
+	},
+
+	routes: [
+		{
+			name: 'Site Backup Audit Trail',
+			path: 'backups/audit-trail',
+			meta: { title: 'Backup Audit Trail' },
+			component: () => import('../components/site/SiteBackupAuditTrail.vue'),
+		},
+		{
+			name: 'Site Update',
+			path: 'updates/:id',
+			meta: { title: 'Update' },
+			component: () => import('../pages/SiteUpdate.vue'),
+		},
+		{
+			name: 'Site Migration',
+			path: 'migrations/:id',
+			meta: { title: 'Migration' },
+			component: () => import('../pages/SiteMigration.vue'),
+		},
+	],
+}

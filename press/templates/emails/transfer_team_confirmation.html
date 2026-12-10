@@ -1,0 +1,45 @@
+{% extends "templates/emails/base.html" %}
+{% import "templates/emails/macros.html" as utils %}
+
+{% block content %}
+
+<td class="text-base leading-6 text-gray-900">
+    <div class="p-8 bg-white">
+        <p class="mb-4 font-bold">
+            {{ type | capitalize }} Transfer Confirmation
+        </p>
+        <p class="mb-6">
+            The team, {{ old_team }} have requested to transfer the {{ type }} <b>{{ name }}</b> to your team
+            {{new_team}}. Click on the button below to give consent for this transfer. Please note that on giving
+            consent, the following changes will happen:
+            <br>
+            <br>
+            1. The {{ type }} <b>{{ name }}</b> under {{ old_team }}, will be transferred to your team
+            <br>
+            {% if type == 'site' %}
+            2. You will be billed for this site under the team {{ new_team }}
+            <br>
+            {% endif %}
+            {% if type == 'server' %}
+            2. Its database server, {{ group_count }} bench group(s) and {{ site_count }} site(s) will be
+            transferred with it
+            <br>
+            3. You will be billed {{ monthly_price }} per month for the server plans under the team {{ new_team }}
+            <br>
+            4. You will be able to see the past activity of this server
+            <br>
+            <br>
+            This transfer can't be undone. To give the server back, you need to transfer it again.
+            <br>
+            {% endif %}
+            <br>
+            This link works once and expires on {{ expires_on }}.
+            If you are not aware of this request, ignore the confirmation email.
+        </p>
+        {{ utils.button('Accept Transfer', transfer_url, true) }}
+        {{ utils.separator() }}
+        {{ utils.signature() }}
+    </div>
+</td>
+
+{% endblock %}

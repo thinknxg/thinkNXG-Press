@@ -1,0 +1,9 @@
+---
+- name: Setup NFS Server
+  hosts: all
+  become: yes
+  become_user: root
+  gather_facts: yes
+  roles:
+    - role: nfs_server
+    - role: fail2ban

@@ -1,0 +1,16 @@
+- name: Remove skip-slave-start from MariaDB config
+  ansible.builtin.lineinfile:
+    path: /etc/mysql/conf.d/frappe.cnf
+    line: 'skip-slave-start'
+    state: absent
+
+- name: Restart MariaDB Service After Removing skip-slave-start
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: mariadb
+    # Unmask defensively so this restart is self-sufficient regardless of role
+    # order (mariadb.service may still be masked on snapshot-provisioned servers).
+    masked: false
+    state: restarted
+    enabled: yes
+  when: restart_mariadb | default(true) | bool

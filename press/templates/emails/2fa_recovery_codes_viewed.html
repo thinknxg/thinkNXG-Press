@@ -1,0 +1,25 @@
+{% import "templates/emails/macros.html" as utils %}
+{% extends "templates/emails/base.html" %}
+
+{% block content %}
+<td class="text-base leading-6 text-gray-900">
+	<div class="p-8 bg-white from-markdown">
+		<h2>Security Alert</h2>
+		<p>Hey there!</p>
+		<p>
+			Your two-factor authentication recovery codes were viewed at {{ viewed_at }}.
+		</p>
+		<p>
+			If you did not view your recovery codes, please secure your account immediately:
+		</p>
+		<ul>
+			<li>Change your password</li>
+			<li>Generate new recovery codes</li>
+			<li>Review any recent account activity</li>
+		</ul>
+		<p>You can access your security settings here:</p>
+		{{ utils.button('Security Settings', link, true) }}
+		<p>If you recognize this activity, you can ignore this email.</p>
+	</div>
+</td>
+{% endblock %}

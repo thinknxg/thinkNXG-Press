@@ -1,0 +1,299 @@
+rules:
+  - id: possible-mutable-default-args
+    pattern-either:
+      - pattern: |
+          def $FUNC(..., $ARG = $FUNC2(...), ...):
+            ...
+      - pattern: |
+          def $FUNC(..., $ARG = $FUNC2(...).$ATTR, ...):
+            ...
+      - pattern: |
+          def $FUNC(..., $ARG = frappe.$ATTR, ...):
+            ...
+
+    message: |
+      `$ARG` is possibly a mutable default argument. May not work as expected during subsequent calls of `$FUNC` without $ARG.
+    languages:
+      - python
+    severity: WARNING
+    metadata:
+      category: correctness
+      technology:
+        - python
+      references:
+        - https://docs.python-guide.org/writing/gotchas/#mutable-default-arguments
+
+  - id: frappe-using-db-sql
+    pattern-either:
+      - pattern: frappe.db.sql(...)
+      - pattern: frappe.db.sql_ddl(...)
+      - pattern: frappe.db.sql_list(...)
+    paths:
+      exclude:
+        - 'test_*.py'
+    message: |
+      The PR contains a SQL query that may be re-written with frappe.qb (https://frappeframework.com/docs/user/en/api/query-builder) or the Database API (https://frappeframework.com/docs/user/en/api/database)
+    languages: [python]
+    severity: WARNING
+
+  - id: except-with-db-code
+    languages:
+      - python
+    patterns:
+      - pattern-inside: |
+          try:
+            ...
+          except ...:
+            $ERR_HANDL_BLK
+      - pattern-either:
+          - pattern: |
+              try:
+                ...
+              except ...:
+                ...
+                $DOC.save(...)
+                ...
+                raise
+                ...
+          - pattern: |
+              try:
+                ...
+              except ...:
+                ...
+                frappe. ... .set_value(...)
+                ...
+                raise
+                ...
+          - pattern: |
+              try:
+                ...
+              except ...:
+                ...
+                $DOC.db_set(...)
+                ...
+                raise
+                ...
+      - pattern-not: |
+          try:
+            ...
+          except ...:
+            ...
+            $DOC.save(...)
+            ...
+            frappe.db.commit(...)
+            raise
+          ...
+      - pattern-not: |
+          try:
+            ...
+          except ...:
+            ...
+            frappe. ... .set_value(...)
+            ...
+            frappe.db.commit(...)
+            raise
+            ...
+      - pattern-not: |
+          try:
+            ...
+          except ...:
+            ...
+            $DOC.db_set(...)
+            ...
+            frappe.db.commit(...)
+            ...
+            raise
+            ...
+      - focus-metavariable: $ERR_HANDL_BLK
+
+    message: except block has no db commit before raise. The db changes made won't persist assuming innodb tables.
+    severity: ERROR
+
+  - id: retries-without-until
+    languages:
+      - yaml
+    patterns:
+      - pattern: |
+          ...
+          retries: $RETRIES
+          delay: $DELAY
+          ...
+
+      - pattern-not: |
+          ...
+          retries: $RETRIES
+          delay: $DELAY
+          until: $UNTIL
+          ...
+
+    paths:
+      include:
+        - 'press/playbooks/**/*.yml'
+    message: retry block doesn't have until condition. Only works with ansible 2.16 and above.
+    severity: ERROR
+    metadata:
+      category: correctness
+      references:
+        - https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_loops.html#retrying-a-task-until-a-condition-is-met
+        - https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#ansible-community-changelogs
+
+  - id: apt-without-retries
+    languages:
+      - yaml
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern: |
+                  name: $NAME
+                  ...
+                  $MODULE: $ARGS
+              - metavariable-regex:
+                  metavariable: $MODULE
+                  regex: ^(ansible\.builtin\.)?(apt|package|dpkg_selections)$
+          - patterns:
+              - pattern: |
+                  name: $NAME
+                  ...
+                  $MODULE: $ARGS
+              - metavariable-regex:
+                  metavariable: $MODULE
+                  regex: ^(ansible\.builtin\.)?apt_repository$
+              - pattern-not: |
+                  name: $NAME
+                  ...
+                  $MODULE:
+                    ...
+                    update_cache: no
+                    ...
+              - pattern-not: |
+                  name: $NAME
+                  ...
+                  $MODULE:
+                    ...
+                    update_cache: false
+                    ...
+          - patterns:
+              - pattern: |
+                  name: $NAME
+                  ...
+                  $MODULE: $ARGS
+              - metavariable-regex:
+                  metavariable: $MODULE
+                  regex: ^(ansible\.builtin\.)?(command|shell)$
+              - metavariable-regex:
+                  metavariable: $ARGS
+                  regex: ^(apt-mark|apt-get|apt install|dpkg -i)
+      - pattern-not-inside: |
+          retries: $RETRIES
+          ...
+      # A task that tolerates failure does not need to wait out the lock.
+      - pattern-not-inside: |
+          ignore_errors: $IGNORE
+          ...
+      - pattern-not-inside: |
+          failed_when: $FAILED
+          ...
+      - focus-metavariable: $MODULE
+
+    paths:
+      include:
+        - 'press/playbooks/**/*.yml'
+    message: apt task has no retries. Unattended upgrades can hold the dpkg lock and fail it. Add register, until, retries and delay.
+    severity: ERROR
+    metadata:
+      category: correctness
+      references:
+        - https://github.com/frappe/press/commit/28aad3d13005614465625cd86900028dd9a56abd
+
+  - id: frappe-exceptions-in-press-job-type
+    languages:
+      - generic
+    patterns:
+      - pattern-regex: 'frappe\.exceptions\.'
+    paths:
+      include:
+        - 'press/fixtures/press_job_type.json'
+    message: |
+      Usage of frappe.exceptions found in press_job_type.json fixture. Frappe exception classes are available directly from the frappe module. Instead of frappe.exceptions.QueryTimeoutError use frappe.QueryTimeoutError. Similarly, use frappe.QueryDeadlockError, frappe.TimestampMismatchError, etc.
+    severity: ERROR
+    metadata:
+      category: correctness
+      technology:
+        - frappe
+
+  - id: non-actionable-error-message
+    patterns:
+      - pattern-either:
+          - pattern: frappe.throw("$MSG")
+          - pattern: new Error("$MSG")
+          - pattern: toast.error("$MSG")
+      - metavariable-regex:
+          metavariable: $MSG
+          # Matches strings that do NOT have a second sentence (no period + space)
+          # and do NOT contain common instructional keywords (case-insensitive, so a
+          # capitalized "Please ..." counts as actionable just like lowercase "please").
+          regex: '^(?![^.]*\. [A-Z])(?!.*(?i:try|please|check|contact|ensure|use|click|refer|provide|choose|select|enter|make sure)).*$'
+    message: 'This error message is a single sentence and lacks user instructions. High-quality errors should explain what happened and how to fix it.'
+    languages: [javascript, typescript, python]
+    severity: WARNING
+
+  - id: whitelisted-ansible-usage
+    message: "Whitelisted API method instantiates Ansible."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern-either:
+        - pattern-inside: |
+            @frappe.whitelist(...)
+            def $FUNC(...):
+                ...
+        - pattern-inside: |
+            @dashboard_whitelist(...)
+            def $FUNC(...):
+                ...
+
+      - pattern-either:
+          - pattern: |
+              Ansible(...)
+          - pattern: |
+              AnsibleAdHoc(...)
+
+  - id: large-table-filter-without-lower-time-bound
+    message: >-
+      This query on $DOCTYPE has only an upper bound on creation or modified. If no row matches, MariaDB reads the
+      index back to the first row of a table with millions of rows. Add a lower bound, for example
+      ["creation", ">", add_to_date(None, days=-1)]. An index on the other filter columns is not enough: with
+      ORDER BY creation LIMIT 1, MariaDB can still walk the creation index. The query is safe only if an index has
+      the equality columns first and the time column last, for example (server, job_type, creation), and EXPLAIN
+      uses it. Then add `# nosemgrep: large-table-filter-without-lower-time-bound` and name the index.
+      See https://github.com/frappe/press/pull/8422
+    languages: [python]
+    severity: ERROR
+    paths:
+      exclude:
+        - 'test_*.py'
+    patterns:
+      - pattern-inside: $FUNC($DOCTYPE, ...)
+      # The 15 largest tables on prod (over 6 GB each) on 2026-12-04. To refresh, run on prod:
+      # SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()
+      # ORDER BY data_length + index_length DESC LIMIT 15;
+      - metavariable-regex:
+          metavariable: $DOCTYPE
+          regex: ^["']?(Agent Job|Agent Job Step|Deploy Candidate|Deploy Candidate Build|Deploy Candidate Build Step|Version|Site Analytics|Site Analytics User|Site Analytics Active|Remote File|GitHub Webhook Log|Error Log|Tag Link|Ansible Task|Press Workflow Task)["']?$
+      - pattern-either:
+          - pattern: '{..., "creation": ("<", ...), ...}'
+          - pattern: '{..., "creation": ["<", ...], ...}'
+          - pattern: '["creation", "<", ...]'
+          - pattern: '{..., "creation": ("<=", ...), ...}'
+          - pattern: '{..., "creation": ["<=", ...], ...}'
+          - pattern: '["creation", "<=", ...]'
+          - pattern: '{..., "modified": ("<", ...), ...}'
+          - pattern: '{..., "modified": ["<", ...], ...}'
+          - pattern: '["modified", "<", ...]'
+          - pattern: '{..., "modified": ("<=", ...), ...}'
+          - pattern: '{..., "modified": ["<=", ...], ...}'
+          - pattern: '["modified", "<=", ...]'
+      - pattern-not-inside: '[..., ["creation", ">", $LOWER], ...]'
+      - pattern-not-inside: '[..., ["creation", ">=", $LOWER], ...]'
+      - pattern-not-inside: '[..., ["modified", ">", $LOWER], ...]'
+      - pattern-not-inside: '[..., ["modified", ">=", $LOWER], ...]'
