@@ -66,7 +66,7 @@ class TestAppSource(FrappeTestCase):
 		)
 
 		for req_app in source.required_apps:
-			self.assertEqual("https://github.com/frappe/erpnext", req_app.repository_url)
+			self.assertEqual("https://github.com/thinknxg/thinkNXG-ERP", req_app.repository_url)
 
 	@patch.object(AppSource, "after_insert", new=Mock())
 	def test_sync_versions_replaces_versions_with_what_the_repo_currently_supports(self):

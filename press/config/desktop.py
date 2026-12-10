@@ -9,7 +9,7 @@ def get_data():
 			"module_name": "Press",
 			"category": "Modules",
 			"color": "grey",
-			"description": "Managed Frappe Hosting",
+			"description": "Managed thinkNXG Hosting",
 			"icon": "octicon octicon-rocket",
 			"type": "module",
 			"label": _("Press"),

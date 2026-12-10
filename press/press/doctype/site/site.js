@@ -219,7 +219,7 @@ frappe.ui.form.on('Site', {
 			__('Rotate Communication Secret'),
 			() => {
 				frappe.confirm(
-					`Rotate this site's Frappe Cloud communication secret? Billing inside the site fails for a few seconds, until the new secret is in its site config.`,
+					`Rotate this site's thinkNXG Cloud communication secret? Billing inside the site fails for a few seconds, until the new secret is in its site config.`,
 					() =>
 						frm
 							.call('rotate_saas_communication_secret')

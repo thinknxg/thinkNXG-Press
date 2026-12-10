@@ -12,6 +12,15 @@ before you start. Do not read the other files.
 - Before you lint or format code, read [linting-guidelines.md](linting-guidelines.md).
 - Before you build the frontend, read [build-guidelines.md](build-guidelines.md).
 
+## Branding
+
+This repository is thinkNXG Press, a rebrand of Frappe Press. User-facing names,
+links and repository defaults live in `press/branding.py` (backend, overridable
+in Press Settings > Branding) and `dashboard/src/branding.ts` (dashboard). Use
+them instead of hardcoding product names or URLs. Documentation links go to
+https://docs.thinknxg.com/thinknxgcloud, which mirrors the Frappe Cloud slugs;
+link to a slug only when the page exists there.
+
 ## Finding docs.frappe.io/cloud URLs
 
 Error messages and dialogs often link to Frappe Cloud docs. Do not guess a slug.

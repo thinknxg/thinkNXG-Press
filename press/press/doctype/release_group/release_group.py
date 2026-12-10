@@ -1343,11 +1343,11 @@ class ReleaseGroup(Document, TagHelpers):
 				"SSH access is not available for the first 7 days after a team is created. "
 				f"Your team gets access on or after {unlock_date}. "
 				"To get immediate access, buy credits, or add a card and move a site or server to a paid plan. "
-				"For any assistance, open a ticket at support.frappe.io from your team email."
+				"For any assistance, open a ticket at thinknxg.com/thinkdesk from your team email."
 			)
 		return (
 			"SSH access is not enabled for your team. "
-			"To request access, open a ticket at support.frappe.io from your team email."
+			"To request access, open a ticket at thinknxg.com/thinkdesk from your team email."
 		)
 
 	@dashboard_whitelist()
@@ -1799,7 +1799,7 @@ class ReleaseGroup(Document, TagHelpers):
 			frappe.throw(f"Could not determine major version for bench version {self.version!r}.")
 		if target_major_version != bench_major_version:
 			frappe.throw(
-				f"Branch {to_branch} is Frappe version {target_major_version}, which doesn't "
+				f"Branch {to_branch} is thinkNXG Framework version {target_major_version}, which doesn't "
 				f"match this bench's version {self.version}."
 			)
 

@@ -17,14 +17,14 @@ const eligibilityCriteria = computed(() => [
 	{
 		title: 'At least two certified team members',
 		description:
-			'Partners must have at least two full-time team members who are certified in ERPNext or the Frappe Framework through',
+			'Partners must have at least two full-time team members who are certified in ERPNext or the thinkNXG Framework through',
 		link: { text: 'Frappe School.', url: 'https://school.frappe.io/home' },
 		icon: CertifiedIcon,
 	},
 	{
-		title: `Minimum ${mrrTargetLabel.value} MRR on Frappe Cloud`,
+		title: `Minimum ${mrrTargetLabel.value} MRR on thinkNXG Cloud`,
 		description:
-			'Host client sites with Frappe apps on Frappe Cloud consistently to get started.',
+			'Host client sites with thinkNXG apps on thinkNXG Cloud consistently to get started.',
 		icon: CashIcon,
 	},
 ])

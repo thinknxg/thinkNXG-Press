@@ -30,7 +30,7 @@ export const clusterOptions = [
 
 const FRAPPE_UPDATE_REMINDER_DAYS = 30
 const UPDATE_BENCH_DOCS =
-	'https://docs.frappe.io/cloud/benches/updating_a_bench'
+	'https://docs.thinknxg.com/thinknxgcloud/benches/updating_a_bench'
 
 // `frappe_updated_on` is when the deployed frappe release was published, so this
 // measures the age of the running code, not the time since the last deploy.
@@ -45,7 +45,7 @@ export function getFrappeUpdateBanner(
 
 	return {
 		title:
-			`${subject} runs Frappe Framework code that is ${days} days old. ` +
+			`${subject} runs thinkNXG Framework code that is ${days} days old. ` +
 			'Update to get the latest fixes and security patches.',
 		type: 'warning',
 		button: {

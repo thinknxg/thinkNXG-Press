@@ -2177,7 +2177,7 @@ class Cluster(Document):
 		assert plan.instance_type is not None, "Instance type is required in the plan"
 		if not self.check_quota(str(plan.instance_type)):
 			frappe.throw(
-				f"Insufficient quota to provision {plan.instance_type} in this region. Please try again after a few hours or reach out at support.frappe.io.",
+				f"Insufficient quota to provision {plan.instance_type} in this region. Please try again after a few hours or reach out at thinknxg.com/thinkdesk.",
 				frappe.ValidationError,
 			)
 		vm = self.create_vm(

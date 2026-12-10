@@ -29,12 +29,12 @@ const ERPNextLogo = new URL(
 
 const certificateTypes = [
 	{
-		label: 'Frappe Framework',
+		label: 'thinkNXG Framework',
 		value: 'frappe',
 		logo: FrappeFrameworkLogo,
 	},
 	{
-		label: 'ERPNext',
+		label: 'thinkNXG ERP',
 		value: 'erpnext',
 		logo: ERPNextLogo,
 	},

@@ -217,7 +217,7 @@ class AccountRequest(Document):
 			print()
 			return
 
-		subject = f"{otp} - OTP for Frappe Cloud Account Verification"
+		subject = f"{otp} - OTP for thinkNXG Cloud Account Verification"
 		args = {}
 		sender = ""
 		inline_images = []
@@ -225,7 +225,7 @@ class AccountRequest(Document):
 			"Marketplace App", self.saas_app, "custom_verify_template"
 		)
 		if self.is_saas_signup() or custom_template:
-			subject = "Verify your email for Frappe"
+			subject = "Verify your email for thinkNXG"
 			template = "saas_verify_account"
 			# If product trial(new saas flow), get the product trial details
 
@@ -264,7 +264,7 @@ class AccountRequest(Document):
 		else:
 			template = "verify_account"
 			if self.invited_by:
-				subject = f"You are invited by {self.invited_by} to join Frappe Cloud"
+				subject = f"You are invited by {self.invited_by} to join thinkNXG Cloud"
 				template = "invite_team_member"
 
 		args.update(
@@ -372,7 +372,7 @@ class AccountRequest(Document):
 			"country": self.country,
 			"signup_method": "oauth" if self.oauth_signup else "email",
 		}
-		# Only when the signup actually named one — a plain Frappe Cloud signup has no
+		# Only when the signup actually named one — a plain thinkNXG Cloud signup has no
 		# product, and labelling it "fc" invents a cohort that isn't there.
 		product = self.product_trial or self.saas_app or ("erpnext" if self.erpnext else None)
 		if product:

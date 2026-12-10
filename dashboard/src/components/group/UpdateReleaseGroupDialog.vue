@@ -20,7 +20,7 @@
 				)
 			"
 				class="mb-4"
-				title="A few commits have been yanked, <a href='https://docs.frappe.io/cloud/benches/updating_a_bench#yanked-app-releases' target='_blank' style='font-weight: bold;'>click here</a> to know more."
+				title="A few commits have been yanked, <a href='https://docs.thinknxg.com/thinknxgcloud/benches/updating_a_bench#yanked-app-releases' target='_blank' style='font-weight: bold;'>click here</a> to know more."
 				type="info"
 			/>
 			<AlertBanner
@@ -108,7 +108,7 @@
 						</div>
 					</div>
 					<a
-						href="https://docs.frappe.io/cloud/benches/patch-deploys"
+						href="https://docs.thinknxg.com/thinknxgcloud"
 						target="_blank"
 						class="flex items-center gap-1.5 text-sm text-ink-blue-3 hover:underline"
 					>
@@ -125,7 +125,7 @@
 					<div class="flex items-center gap-2">
 						<h2 class="text-lg font-medium">Build might fail</h2>
 						<a
-							href="https://docs.frappe.io/cloud/common-issues/build-might-fail"
+							href="https://docs.thinknxg.com/thinknxgcloud/common-issues/build-might-fail"
 							target="_blank"
 							class="cursor-pointer rounded-full border border-outline-gray-1 bg-surface-gray-2 p-0.5 text-base text-ink-gray-7"
 						>
@@ -153,7 +153,7 @@
 					/>
 					<Tooltip text="View documentation">
 						<a
-							href="https://docs.frappe.io/cloud/in-place-updates"
+							href="https://docs.thinknxg.com/thinknxgcloud/in-place-updates"
 							target="_blank"
 						>
 							<lucide-help-circle :class="`h-4 w-4 text-ink-gray-6`" />

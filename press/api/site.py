@@ -22,6 +22,7 @@ from frappe.utils.typing_validations import validate_argument_types
 from frappe.utils.user import is_system_user
 
 from press.access.support_access import has_support_access
+from press.branding import is_trusted_repository_owner
 from press.guards import role_guard
 from press.press.doctype.agent_job.agent_job import job_detail
 from press.press.doctype.app.app import get_app_from_policies
@@ -169,7 +170,7 @@ def _new(site, server: str | None = None, ignore_plan_validation: bool = False):
 	team = get_current_team(get_doc=True)
 	if not team.enabled:
 		frappe.throw(
-			"You cannot create a new site because your account is disabled. Please <b>create a new account</b> or reach out to us at <a href='https://support.frappe.io'>support.frappe.io</a>"
+			"You cannot create a new site because your account is disabled. Please <b>create a new account</b> or reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>"
 		)
 
 	files = site.get("files", {})
@@ -2244,7 +2245,7 @@ def validate_restoration_space_requirements(
 
 	if server.public:
 		"""
-        If it's a public server, Frappe Cloud will auto extend the disk space
+        If it's a public server, thinkNXG Cloud will auto extend the disk space
         to accommodate the restoration.
         """
 		allowed_to_upload = True
@@ -2580,7 +2581,7 @@ def add_server_to_release_group(name, group_name, server=None):
 
 	if not frappe.db.exists("Deploy Candidate Build", {"status": "Success", "group": group_name}):
 		frappe.throw(
-			f"There should be atleast one deploy in the bench {frappe.bold(rg.title)} to do a site migration or a site version upgrade. Please <a href='https://docs.frappe.io/cloud/handbook/how-bench-deploy-works'>create a deploy</a> to proceed further."
+			f"There should be atleast one deploy in the bench {frappe.bold(rg.title)} to do a site migration or a site version upgrade. Please <a href='https://docs.thinknxg.com/thinknxgcloud'>create a deploy</a> to proceed further."
 		)
 	try:
 		deploy = rg.add_server(server, deploy=True)
@@ -2684,7 +2685,7 @@ def version_upgrade(
 			destination_group = destination_group[0]
 		else:
 			frappe.throw(
-				f"There are no public benches with the version {frappe.bold(next_version)}. Please try with another public bench or reach out to us at<a href='https://support.frappe.io'> support.frappe.io </a>."
+				f"There are no public benches with the version {frappe.bold(next_version)}. Please try with another public bench or reach out to us at<a href='https://thinknxg.com/thinkdesk'> thinknxg.com/thinkdesk </a>."
 			)  # nosemgrep
 
 	version_upgrade = frappe.get_doc(
@@ -2827,8 +2828,8 @@ def check_app_compatibility_for_upgrade(name, version):
 		source = source_map.get(app)
 		if not source or not source.enabled:
 			frappe.throw(f"Could not find a valid source for app {app}.")  # nosemgrep
-		# Treat frappe-owned apps as public apps requiring compatibility checks
-		if source.public or source.repository_owner == "frappe":
+		# Treat apps from trusted owners (thinknxg, frappe) as public apps requiring compatibility checks
+		if source.public or is_trusted_repository_owner(source.repository_owner):
 			public_apps.append(app)
 			public_source_map[app] = source
 
@@ -2849,7 +2850,12 @@ def check_app_compatibility_for_upgrade(name, version):
 	other_custom_apps_on_rg = []  # Custom apps in the release group which aren't installed on the site
 	for row in release_group_apps:
 		source = source_map.get(row.app)
-		if not source or source.public or source.repository_owner == "frappe" or not source.enabled:
+		if (
+			not source
+			or source.public
+			or is_trusted_repository_owner(source.repository_owner)
+			or not source.enabled
+		):
 			continue
 
 		app_data = {
@@ -2911,7 +2917,7 @@ def create_private_bench_for_site_upgrade(
 
 	if not current_rg_apps:
 		frappe.throw(
-			"No apps found in current bench group. Please <a class='underline' href='https://docs.frappe.io/cloud/installing-an-app#bench-group'> add apps </a> to the bench group."
+			"No apps found in current bench group. Please <a class='underline' href='https://docs.thinknxg.com/thinknxgcloud/installing-an-app#bench-group'> add apps </a> to the bench group."
 		)
 
 	app_names = [a.app for a in current_rg_apps]
@@ -3149,15 +3155,15 @@ def _get_apps_for_version_upgrade(  # noqa: C901
 				continue
 			frappe.throw(f"Invalid source for {app_name}")
 
-		# Public / Frappe app
-		if source.public or source.repository_owner == "frappe":
+		# Public / trusted-owner app
+		if source.public or is_trusted_repository_owner(source.repository_owner):
 			compatible_source = compatible_map.get(app_name)
 
 			if not compatible_source:
 				if not is_site_app:
 					continue
 				frappe.throw(
-					f"No compatible source for app {app_name} for {next_version}. Please reach out to <a href='https://support.frappe.io'>support.frappe.io</a>"
+					f"No compatible source for app {app_name} for {next_version}. Please reach out to <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>"
 				)
 
 			app_entry = (app_name, compatible_source)

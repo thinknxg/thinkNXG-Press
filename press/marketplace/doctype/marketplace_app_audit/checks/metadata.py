@@ -250,7 +250,7 @@ def check_links(marketplace_app):
 			# add timeout to the request to avoid hanging requests(timeout = (connect timeout, read timeout))
 			# also attach a user agent to the request to avoid being blocked by the server.
 			headers = {
-				"User-Agent": "Mozilla/5.0 (compatible; MarketplaceAuditBot/1.0; +https://cloud.frappe.io)",
+				"User-Agent": "Mozilla/5.0 (compatible; MarketplaceAuditBot/1.0; +https://thinknxgcloud.com)",
 			}
 			response = ssrf.get(link, timeout=(3, 20), headers=headers)
 			# 0k or redirect is fine.

@@ -93,7 +93,7 @@ def build_signup_failure_rate(
 		"ratio_threshold": ratio_threshold,
 		"minimum_count": minimum_count,
 		"breakdown": {"gameplan": failed},
-		"link": "https://frappecloud.com/app/product-trial-request?status=Error",
+		"link": "https://thinknxgcloud.com/app/product-trial-request?status=Error",
 	}
 
 

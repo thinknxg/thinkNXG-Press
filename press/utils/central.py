@@ -9,7 +9,7 @@ TIMEOUT_SECONDS = 15
 
 
 class Central:
-	"""Client for Central, the Frappe Cloud v2 control plane. Credentials live in Press Settings."""
+	"""Client for Central, the thinkNXG Cloud v2 control plane. Credentials live in Press Settings."""
 
 	def __init__(self):
 		settings = frappe.get_cached_doc("Press Settings")

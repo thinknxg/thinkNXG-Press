@@ -787,7 +787,7 @@ class Bench(Document):
 		is_public = frappe.get_cached_value("Server", self.server, "public")
 		if is_public:
 			frappe.throw(
-				"Bench rebuild is not allowed on public servers! Please <a href='https://docs.frappe.io/cloud/servers/new'>upgrade to a dedicated server</a> if necessary."
+				"Bench rebuild is not allowed on public servers! Please <a href='https://docs.thinknxg.com/thinknxgcloud/servers/new'>upgrade to a dedicated server</a> if necessary."
 			)
 
 		has_info, free_memory_gb, required_memory_gb = self.get_memory_info()

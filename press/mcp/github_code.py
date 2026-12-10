@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Frappe and contributors
 # For license information, please see license.txt
 
-"""Read public GitHub code, such as Frappe Framework or a team's open source app.
+"""Read public GitHub code, such as thinkNXG Framework or a team's open source app.
 
 The user's browser fetches it without a login. GitHub then counts the calls against the user rather than
 against Press, and answers 404 for a private repository, so only public code can come back.

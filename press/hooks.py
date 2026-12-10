@@ -2,11 +2,11 @@ from . import __version__ as app_version
 
 app_name = "press"
 app_title = "Press"
-app_publisher = "Frappe"
-app_description = "Managed Frappe Hosting"
+app_publisher = "thinkNXG"
+app_description = "Managed thinkNXG Hosting"
 app_icon = "octicon octicon-rocket"
 app_color = "grey"
-app_email = "aditya@frappe.io"
+app_email = "sales@kreatao.com"
 app_license = "GNU Affero General Public License v3.0"
 version = app_version
 

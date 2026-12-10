@@ -133,7 +133,7 @@
 					</span>
 					<a
 						class="text-base font-normal text-ink-gray-9 underline hover:text-ink-gray-7"
-						href="https://frappecloud.com/policies"
+						href="https://thinknxg.com/terms"
 					>
 						Terms & Policies
 					</a>

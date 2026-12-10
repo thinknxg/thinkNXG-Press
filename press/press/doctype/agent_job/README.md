@@ -37,7 +37,7 @@ The fields of one Agent Job are not all in the same timezone.
 
 | Field | Timezone | Set by |
 |-------|----------|--------|
-| `creation`, `modified` | System timezone (Asia/Kolkata on Frappe Cloud) | Frappe |
+| `creation`, `modified` | System timezone (Asia/Kolkata on thinkNXG Cloud) | Frappe |
 | `next_retry_at` | System timezone | `get_next_retry_at`, from `now_datetime()` |
 | `start`, `end` | **UTC** | The agent, with `datetime.now()` on the server. `update_job` stores the value without a change. |
 | `start`, `end` of each Agent Job Step | **UTC** | The agent. `update_steps` stores the value without a change. |

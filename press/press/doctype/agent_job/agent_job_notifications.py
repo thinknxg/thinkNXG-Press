@@ -16,7 +16,7 @@ be handled by the user.
 Based on https://github.com/frappe/press/pull/1544
 
 To handle an error:
-1. Create a doc page that helps the user get out of it under: docs.frappe.io/cloud/common-issues
+1. Create a doc page that helps the user get out of it under: docs.thinknxg.com/thinknxgcloud/common-issues
 2. Check if the error is the known/expected one in `get_details`.
 3. Update the details object with the correct values.
 """
@@ -81,20 +81,20 @@ class JobErr(Enum):
 
 
 DOC_URLS = {
-	JobErr.OOM: "https://docs.frappe.io/cloud/common-issues/oom-issues",
-	JobErr.ROW_SIZE_TOO_LARGE: "https://docs.frappe.io/cloud/faq/site#row-size-too-large-error-on-migrate",
-	JobErr.DATA_TRUNCATED_FOR_COLUMN: "https://docs.frappe.io/cloud/faq/site#data-truncated-for-column",
+	JobErr.OOM: "https://docs.thinknxg.com/thinknxgcloud/common-issues/oom-issues",
+	JobErr.ROW_SIZE_TOO_LARGE: "https://docs.thinknxg.com/thinknxgcloud/faq/site#row-size-too-large-error-on-migrate",
+	JobErr.DATA_TRUNCATED_FOR_COLUMN: "https://docs.thinknxg.com/thinknxgcloud/faq/site#data-truncated-for-column",
 	JobErr.BROKEN_PIPE_ERR: None,
-	JobErr.CANT_CONNECT_TO_MYSQL: "https://docs.frappe.io/cloud/cant-connect-to-mysql-server",
-	JobErr.LOST_CONN_TO_MYSQL: "https://docs.frappe.io/cloud/site/common-issues/lost-connection-to-mysql-server",
-	JobErr.GZIP_TAR_ERR: "https://docs.frappe.io/cloud/sites/migrate-an-existing-site#targzip-command-fails-with-unexpected-eof",
-	JobErr.UNKNOWN_COMMAND_HYPHEN: "https://docs.frappe.io/cloud/unknown-command-",
-	JobErr.RQ_JOBS_IN_QUEUE: "https://docs.frappe.io/cloud/faq/site#how-do-i-deactivate-my-site",
-	JobErr.APP_UPDATE: "https://docs.frappe.io/cloud/benches/updating_a_bench",
-	JobErr.APP_DEBUG: "https://frappecloud.com/docs/benches/debugging",
-	JobErr.PKG_RESOURCES: "https://docs.frappe.io/cloud/private-benches/common-issues/pkg-resources-error-when-updating-site",
-	JobErr.DISK_FULL: "https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#server-analytics",
-	JobErr.SHARED_SERVER_DISK_FULL: "https://docs.frappe.io/cloud/move-site-to-another-shared-server",
+	JobErr.CANT_CONNECT_TO_MYSQL: "https://docs.thinknxg.com/thinknxgcloud/cant-connect-to-mysql-server",
+	JobErr.LOST_CONN_TO_MYSQL: "https://docs.thinknxg.com/thinknxgcloud/site/common-issues/lost-connection-to-mysql-server",
+	JobErr.GZIP_TAR_ERR: "https://docs.thinknxg.com/thinknxgcloud/sites/migrate-an-existing-site#targzip-command-fails-with-unexpected-eof",
+	JobErr.UNKNOWN_COMMAND_HYPHEN: "https://docs.thinknxg.com/thinknxgcloud/unknown-command",
+	JobErr.RQ_JOBS_IN_QUEUE: "https://docs.thinknxg.com/thinknxgcloud/faq/site#how-do-i-deactivate-my-site",
+	JobErr.APP_UPDATE: "https://docs.thinknxg.com/thinknxgcloud/benches/updating_a_bench",
+	JobErr.APP_DEBUG: "https://docs.thinknxg.com/thinknxgcloud/benches/debugging",
+	JobErr.PKG_RESOURCES: "https://docs.thinknxg.com/thinknxgcloud/private-benches/common-issues/pkg-resources-error-when-updating-site",
+	JobErr.DISK_FULL: "https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#server-analytics",
+	JobErr.SHARED_SERVER_DISK_FULL: "https://docs.thinknxg.com/thinknxgcloud",
 	JobErr.NODE_MODULES_SYMLINK: None,
 }
 
@@ -236,7 +236,7 @@ def update_with_skipped_backups_update_failure(details: Details, job: AgentJob) 
 		"<p>Because this update was run with backups skipped, there is no backup to restore from and"
 		" the site cannot be recovered automatically. The database may be left in a partially"
 		" migrated state.</p>"
-		'<p>Please <a class="underline" href="https://docs.frappe.io/cloud/benches/ssh">connect to the'
+		'<p>Please <a class="underline" href="https://docs.thinknxg.com/thinknxgcloud/benches/ssh">connect to the'
 		" bench over SSH</a> and fix the site manually.</p>"
 	)
 
@@ -632,7 +632,7 @@ def get_default_message(job: AgentJob) -> str:
 	return f"<b>{job.job_type}</b> job failed on server <b>{job.server}</b>."
 
 
-# Customers cannot act on these failures. Each job type alerts the Frappe Cloud team instead
+# Customers cannot act on these failures. Each job type alerts the thinkNXG Cloud team instead
 JOBS_WITHOUT_FAILURE_NOTIFICATION = ("Purge Binlogs By Size Limit",)
 
 

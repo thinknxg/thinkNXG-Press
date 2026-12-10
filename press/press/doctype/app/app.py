@@ -22,7 +22,7 @@ if typing.TYPE_CHECKING:
 
 
 VERSIONING_DOCS = (
-	"See <a href='https://docs.frappe.io/cloud/custom-apps/app-versioning/versioning'>"
+	"See <a href='https://docs.thinknxg.com/thinknxgcloud/custom-apps/app-versioning/versioning'>"
 	"declaring app versions</a> for how to set this up in pyproject.toml."
 )
 

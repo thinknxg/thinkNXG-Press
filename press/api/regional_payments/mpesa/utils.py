@@ -500,7 +500,7 @@ def create_invoice_partner_site(data, gateway_controller):
 		frappe.log_error(f"API Error: {response.status_code} - {response.text}")
 		frappe.throw(
 			_(
-				"Failed to create the invoice via API. Please reach out to us at <a href='https://support.frappe.io'>support.frappe.io</a> for assistance."
+				"Failed to create the invoice via API. Please reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a> for assistance."
 			)
 		)
 
@@ -508,7 +508,7 @@ def create_invoice_partner_site(data, gateway_controller):
 		frappe.log_error(f"Error calling API: {e}")
 		frappe.throw(
 			_(
-				"There was an issue connecting to the API. Please retry after some time or reach out to us at <a href='https://support.frappe.io'>support.frappe.io</a>."
+				"There was an issue connecting to the API. Please retry after some time or reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>."
 			)
 		)
 

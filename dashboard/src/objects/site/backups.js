@@ -469,7 +469,7 @@ export function backupRecordsOptions() {
 				if (backups?.data && backups.data.length > 0) {
 					return {
 						title:
-							'To restore an archived site backup, follow <a href="https://docs.frappe.io/cloud/sites/migrate-an-existing-site#restore-archived-site" class="underline" target="_blank">the documentation</a>. If you need more assistance, <a href="https://support.frappe.io" class="underline" target="_blank">contact support</a>.',
+							'To restore an archived site backup, follow <a href="https://docs.thinknxg.com/thinknxgcloud/sites/migrate-an-existing-site#restore-archived-site" class="underline" target="_blank">the documentation</a>. If you need more assistance, <a href="https://thinknxg.com/thinkdesk" class="underline" target="_blank">contact support</a>.',
 						dismissable: true,
 						id: site.doc.name,
 						type: 'gray',
@@ -481,10 +481,10 @@ export function backupRecordsOptions() {
 			return (
 				getUpsellBanner(
 					site,
-					'Your site is currently on a shared bench. Upgrade plan for offsite backups and <a href="https://frappecloud.com/shared-hosting#benches" class="underline" target="_blank">more</a>.',
+					'Your site is currently on a shared bench. Upgrade plan for offsite backups and <a href="https://thinknxgcloud.com#benches" class="underline" target="_blank">more</a>.',
 				) || {
 					title:
-						'You can restore an offsite backup to this site, or to another site, from the menu (⋯) of the backup. <b>Take Backup</b> makes a new backup that you can download. To restore files from your computer, use <b>Restore with files</b> in Actions. <a href="https://docs.frappe.io/cloud/sites/backups" class="underline" target="_blank">How backups work</a>',
+						'You can restore an offsite backup to this site, or to another site, from the menu (⋯) of the backup. <b>Take Backup</b> makes a new backup that you can download. To restore files from your computer, use <b>Restore with files</b> in Actions. <a href="https://docs.thinknxg.com/thinknxgcloud/sites/backups" class="underline" target="_blank">How backups work</a>',
 					dismissable: true,
 					id: `${site.doc.name}-backups-help`,
 					type: 'gray',

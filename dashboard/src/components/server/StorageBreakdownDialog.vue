@@ -89,7 +89,7 @@
 						<Button
 							class="ml-auto"
 							variant="outline"
-							link="https://docs.frappe.io/cloud/database-server-actions#view--purge-binlogs"
+							link="https://docs.thinknxg.com/thinknxgcloud/database-server-actions#view--purge-binlogs"
 						>
 							Docs
 						</Button>

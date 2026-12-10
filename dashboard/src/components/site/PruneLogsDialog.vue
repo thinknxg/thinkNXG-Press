@@ -19,7 +19,7 @@
 		<template #body-content>
 			<div class="space-y-4">
 				<p class="text-p-base text-ink-gray-7">
-					Frappe keeps logs and change history that grow over time. Deleting old
+					thinkNXG keeps logs and change history that grow over time. Deleting old
 					records frees up database space.
 				</p>
 

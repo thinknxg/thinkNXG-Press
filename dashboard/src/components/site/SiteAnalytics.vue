@@ -71,7 +71,7 @@
 
 		<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/daily-usage-limit-reached"
+				docs="https://docs.thinknxg.com/thinknxgcloud/daily-usage-limit-reached"
 				title="Daily Usage"
 				@share-card="shareDashboard"
 			>
@@ -101,7 +101,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#site-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#site-analytics"
 				title="Requests"
 				@share-card="shareDashboard"
 			>
@@ -129,7 +129,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#site-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#site-analytics"
 				title="Requests CPU Usage"
 				@share-card="shareDashboard"
 			>
@@ -165,7 +165,7 @@
 			class="grid grid-cols-1 gap-5 sm:grid-cols-2"
 		>
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#site-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#site-analytics"
 				title="Background Jobs"
 				@share-card="shareDashboard"
 			>
@@ -184,7 +184,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#site-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#site-analytics"
 				title="Background Jobs CPU Usage"
 				@share-card="shareDashboard"
 			>
@@ -203,7 +203,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				class="sm:col-span-2"
 				title="Frequent Requests"
 				@share-card="shareDashboard"
@@ -222,7 +222,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout#what-does-other-mean-in-chart"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout#what-does-other-mean-in-chart"
 				class="sm:col-span-2"
 				title="Slowest Requests"
 				@share-card="shareDashboard"
@@ -240,7 +240,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout#slow-reports"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout#slow-reports"
 				class="sm:col-span-2"
 				title="Query Report Durations"
 				v-if="queryReportRunReportsData"
@@ -264,7 +264,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout"
 				class="sm:col-span-2"
 				title="Run Doc Method Durations"
 				v-if="runDocMethodMethodnamesData"
@@ -288,7 +288,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout"
 				class="sm:col-span-2"
 				title="Save Docs Doctype Durations"
 				v-if="saveDocsDoctypesData"
@@ -310,7 +310,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout"
 				class="sm:col-span-2"
 				title="Save Docs Action Durations"
 				v-if="saveDocsActionData"
@@ -332,7 +332,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout"
 				class="sm:col-span-2"
 				title="Individual Request Time (Average)"
 				@share-card="shareDashboard"
@@ -349,7 +349,7 @@
 				/>
 			</AnalyticsCard>
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				class="sm:col-span-2"
 				title="Requests by IP"
 				@share-card="shareDashboard"
@@ -367,7 +367,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				class="sm:col-span-2"
 				title="Frequent Background Jobs"
 				@share-card="shareDashboard"
@@ -385,7 +385,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				class="sm:col-span-2"
 				title="Slowest Background Jobs"
 				@share-card="shareDashboard"
@@ -403,7 +403,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout#slow-reports"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout#slow-reports"
 				class="sm:col-span-2"
 				title="Background Report Durations"
 				v-if="generateReportReportsData"
@@ -427,7 +427,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				class="sm:col-span-2"
 				title="Individual Background Job Time (Average)"
 				@share-card="shareDashboard"
@@ -445,7 +445,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				class="sm:col-span-2 [&_[aria-label='Copy']]:m-0"
 				title="Frequent Slow Queries"
 				@share-card="shareDashboard"
@@ -478,7 +478,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				class="sm:col-span-2 [&_[aria-label='Copy']]:m-0"
 				title="Top Slow Queries"
 				@share-card="shareDashboard"

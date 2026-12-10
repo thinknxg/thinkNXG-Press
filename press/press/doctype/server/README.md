@@ -1,6 +1,6 @@
 # Server, DatabaseServer, ProxyServer
 
-A Frappe Cloud cluster has three server types, all extending `BaseServer` (defined in `server.py`):
+A thinkNXG Cloud cluster has three server types, all extending `BaseServer` (defined in `server.py`):
 
 ```
 Proxy Server (nginx + ProxySQL)

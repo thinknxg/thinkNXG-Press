@@ -6,7 +6,7 @@ from press.marketplace.doctype.marketplace_app_audit.marketplace_app_audit impor
 from press.press.doctype.app_release.app_release import check_pyproject_syntax
 
 CATEGORY = "Versioning"
-DOCS_URL = "https://docs.frappe.io/cloud/custom-apps/app-versioning/versioning"
+DOCS_URL = "https://docs.thinknxg.com/thinknxgcloud/custom-apps/app-versioning/versioning"
 
 
 # Summary of checks present in versioning.py with their respective severity levels:

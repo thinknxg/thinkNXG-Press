@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RELEASES_URL } from '@/branding'
 import { Button, Dropdown } from 'frappe-ui'
 import { computed, defineAsyncComponent, h, provide, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
@@ -61,7 +62,7 @@ const SwitchTeamDialog2 = defineAsyncComponent(
 
 const openSupport = () => {
 	window.open(
-		'https://support.frappe.io/helpdesk/my-tickets/new?utm_source=frappe-cloud',
+		'https://thinknxg.com/thinkdesk',
 		'_blank',
 	)
 }
@@ -71,23 +72,23 @@ const support = () => {
 	renderDialog(h(AISupportDialog, { openSupport }))
 }
 const docs = () => {
-	window.open('https://docs.frappe.io/cloud', '_blank')
+	window.open('https://docs.thinknxg.com/thinknxgcloud', '_blank')
 }
 
 const recentIssues = () => {
-	window.open('https://docs.frappe.io/cloud/recent-issues', '_blank')
+	window.open('https://docs.thinknxg.com/thinknxgcloud/recent-issues', '_blank')
 }
 
 const feedback = () => {
-	window.open('https://frappecloud.com/frappe-cloud-feedback/new', '_blank')
+	window.open('https://thinknxg.com/thinkdesk', '_blank')
 }
 
 const releaseNotes = () => {
-	window.open('https://github.com/frappe/press/releases/', '_blank')
+	window.open(RELEASES_URL, '_blank')
 }
 
 const findPartner = () => {
-	window.open('https://frappe.io/partners/regions', '_blank')
+	window.open('https://thinknxg.com/partners/find', '_blank')
 }
 
 watch(router.currentRoute, () => {
@@ -160,7 +161,7 @@ const helpDropdownOptions = [
 							:class="collapsedCss"
 						>
 							<div class="text-base font-medium hidden md:flex text-ink-gray-9">
-								Frappe Cloud
+								thinkNXG Cloud
 							</div>
 
 							<div class="text-sm text-left text-ink-gray-7 truncate">

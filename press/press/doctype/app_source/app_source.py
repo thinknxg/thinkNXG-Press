@@ -15,6 +15,7 @@ from frappe.model.naming import make_autoname
 
 from press.api.github import GithubFetchError, get_access_token, get_auth_headers
 from press.api.github import get_app_info as get_repo_app_info
+from press.branding import get_default_repository_url
 from press.overrides import get_permission_query_conditions_for_doctype
 from press.press.doctype.app.app import parse_frappe_version
 from press.utils import get_current_team, log_error
@@ -60,17 +61,13 @@ class AppSource(Document):
 	dashboard_fields = ("repository_owner", "repository", "branch")
 
 	def set_required_apps(self, match: str):
-		# In the format frappe/erpnext
+		# In the format owner/app, or a bare app name resolved to its default repository
 		apps = match.replace("'", "").replace('"', "").replace(" ", "").split(",")
 		added_required_apps = [app.repository_url for app in self.required_apps]
 
 		for app in apps:
-			try:
-				owner, repo = app.split("/")
-			except ValueError:
-				owner, repo = "frappe", app
-
-			repository_url = f"https://github.com/{owner}/{repo}"
+			owner, _, repo = app.rpartition("/")
+			repository_url = get_default_repository_url(repo, owner or None)
 			if repository_url not in added_required_apps:
 				self.append("required_apps", {"repository_url": repository_url})
 
@@ -167,7 +164,7 @@ class AppSource(Document):
 			versions.add(row.version)
 
 	def before_save(self):
-		# Assumes repository_url looks like https://github.com/frappe/erpnext
+		# Assumes repository_url looks like https://github.com/thinknxg/thinkNXG-ERP
 		self.repository_url = self.repository_url.removesuffix(".git")
 
 		_, self.repository_owner, self.repository = self.repository_url.rsplit("/", 2)

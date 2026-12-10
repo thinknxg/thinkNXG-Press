@@ -48,7 +48,7 @@
 						<a
 							class="no-underline"
 							target="_blank"
-							href="https://docs.frappe.io/cloud/benches/editing-bench-dependency-version#setting-a-custom-version"
+							href="https://docs.thinknxg.com/thinknxgcloud/benches/editing-bench-dependency-version#setting-a-custom-version"
 							><FeatherIcon
 								name="help-circle"
 								class="h-3 w-3 text-ink-gray-7"

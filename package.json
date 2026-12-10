@@ -2,7 +2,7 @@
   "name": "press",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/frappe/press.git"
+    "url": "git+https://github.com/thinknxg/thinkNXG-Press.git"
   },
   "private": true,
   "type": "module",

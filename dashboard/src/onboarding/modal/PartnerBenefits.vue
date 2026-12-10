@@ -19,13 +19,13 @@ const benefits = [
 	{
 		title: 'Partner discounts',
 		description:
-			'Get discounts on Frappe Cloud payments as a Gold, Silver & Bronze tier partner.',
+			'Get discounts on thinkNXG Cloud payments as a Gold, Silver & Bronze tier partner.',
 		icon: MoneyIcon,
 	},
 	{
 		title: 'Enterprise deal assistance',
 		description:
-			'Get a perfect closure to your deals with Frappe-backed advantages.',
+			'Get a perfect closure to your deals with thinkNXG-backed advantages.',
 		icon: ChatGroupIcon,
 	},
 ];

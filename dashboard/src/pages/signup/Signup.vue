@@ -65,16 +65,16 @@
 									v-model="terms_accepted"
 									class="mr-0.5 py-1 align-baseline"
 								/>
-								I agree to Frappe&nbsp;
-								<Link href="https://frappecloud.com/terms" target="_blank">
+								I agree to thinkNXG&nbsp;
+								<Link href="https://thinknxg.com/terms" target="_blank">
 									Terms of Service </Link
 								>,&nbsp;
-								<Link href="https://frappecloud.com/privacy" target="_blank">
+								<Link href="https://thinknxg.com/privacy" target="_blank">
 									Privacy Policy
 								</Link>
 								&nbsp;&&nbsp;
 								<Link
-									href="https://frappecloud.com/cookie-policy"
+									href="https://thinknxg.com/privacy"
 									target="_blank"
 								>
 									Cookie Policy

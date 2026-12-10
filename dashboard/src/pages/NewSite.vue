@@ -21,7 +21,7 @@
 		</h2>
 
 		<p class="mt-1.5 text-p-sm text-ink-gray-6">
-			<a class="underline" href="https://support.frappe.io" target="_blank">
+			<a class="underline" href="https://thinknxg.com/thinkdesk" target="_blank">
 				Contact support
 			</a>
 			to increase your limit
@@ -74,7 +74,7 @@
 			<div v-if="!bench">
 				<div class="flex items-center justify-between">
 					<h2 class="text-base font-medium leading-6 text-ink-gray-9">
-						Select Frappe Framework Version
+						Select thinkNXG Framework Version
 					</h2>
 				</div>
 				<div class="mt-2">
@@ -269,7 +269,7 @@
 						Select Plan
 					</h2>
 					<div>
-						<Button link="https://frappecloud.com/pricing" variant="ghost">
+						<Button link="https://docs.thinknxg.com/thinknxgcloud/pricing" variant="ghost">
 							<template #prefix>
 								<lucide-help-circle class="h-4 w-4 text-ink-gray-7" />
 							</template>
@@ -313,8 +313,8 @@
 						<lucide-badge-check class="h-4 w-8 text-ink-gray-6" />
 						<span class="ml-4">
 							<strong>Support</strong>
-							covers only issues of Frappe apps and not functional queries. You
-							can raise a support ticket for Frappe Cloud issues for all plans.
+							covers only issues of thinkNXG apps and not functional queries. You
+							can raise a support ticket for thinkNXG Cloud issues for all plans.
 						</span>
 					</div>
 				</div>
@@ -384,7 +384,7 @@
 				<FormControl
 					type="checkbox"
 					v-model="agreedToRegionConsent"
-					:label="`I agree that the laws of the region selected by me (${selectedClusterTitle}) shall stand applicable to me and Frappe.`"
+					:label="`I agree that the laws of the region selected by me (${selectedClusterTitle}) shall stand applicable to me and thinkNXG.`"
 				/>
 				<FormControl
 					class="checkbox"
@@ -1051,7 +1051,7 @@ export default {
 
 			return [
 				{
-					label: 'Frappe Framework Version',
+					label: 'thinkNXG Framework Version',
 					value: this.selectedVersion?.name,
 				},
 				{

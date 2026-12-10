@@ -74,7 +74,7 @@ async function onClickSave() {
 				<div class="flex w-full">
 					<a
 						class="flex-grow"
-						href="https://docs.frappe.io/cloud/control-resources-allocated-for-site"
+						href="https://docs.thinknxg.com/thinknxgcloud/control-resources-allocated-for-site"
 						target="_blank"
 					>
 						<Button variant="ghost">

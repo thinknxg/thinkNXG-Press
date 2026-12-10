@@ -783,7 +783,7 @@ class TestSite(FrappeTestCase):
 		site = create_test_site()
 		log_site_activity(site.name, "Archive", "Archive suspended site")
 
-		self.assertEqual(site.get_archival_details()["archived_by"], "Frappe Cloud")
+		self.assertEqual(site.get_archival_details()["archived_by"], "thinkNXG Cloud")
 
 	def test_archival_details_keep_the_reason_of_the_first_archive_attempt(self):
 		site = create_test_site()
@@ -1945,9 +1945,9 @@ class TestRotateSaasCommunicationSecret(FrappeTestCase):
 		self.assertEqual(
 			[webhook["name"] for webhook in updated],
 			[
-				"Sync User records with Frappe Cloud on create",
-				"Sync User records with Frappe Cloud on update",
-				"Sync User records with Frappe Cloud on delete",
+				"Sync User records with thinkNXG Cloud on create",
+				"Sync User records with thinkNXG Cloud on update",
+				"Sync User records with thinkNXG Cloud on delete",
 			],
 		)
 		for webhook in updated:

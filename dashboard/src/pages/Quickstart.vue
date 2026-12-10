@@ -37,7 +37,7 @@ const canCreateProductTrial = computed(
 
 const productTrialName = computed(() => {
 	const name = productTrial.data?.product_trial?.title || product
-	return /frappe/i.test(name) ? name : `Frappe ${name}`
+	return /frappe|thinknxg/i.test(name) ? name : `thinkNXG ${name}`
 })
 
 const sitePlan = (site) =>
@@ -105,10 +105,10 @@ onMounted(() => {
 
 		<p class="mt-1 text-p-base text-ink-gray-5 mb-8">
 			{{ sites.length
-					? 'Select a site or continue to Frappe Cloud.'
+					? 'Select a site or continue to thinkNXG Cloud.'
 					: canCreateProductTrial
-						? 'Continue to Frappe Cloud or create a new trial site.'
-						: 'Continue to Frappe Cloud.' }}
+						? 'Continue to thinkNXG Cloud or create a new trial site.'
+						: 'Continue to thinkNXG Cloud.' }}
 		</p>
 
 		<template v-if="sitesResource.list.loading">
@@ -174,7 +174,7 @@ onMounted(() => {
 		>
 			<a
 				class="hover:text-ink-gray-8"
-				href="https://frappe.io/contact-us"
+				href="https://thinknxg.com/contact"
 				target="_blank"
 			>
 				Contact us
@@ -182,7 +182,7 @@ onMounted(() => {
 			<span>·</span>
 			<a
 				class="hover:text-ink-gray-8"
-				href="https://support.frappe.io/helpdesk/my-tickets/new?utm_source=frappe-cloud"
+				href="https://thinknxg.com/thinkdesk"
 				target="_blank"
 			>
 				Support

@@ -135,7 +135,7 @@ export default {
 							},
 						},
 						{
-							title: 'Frappe Logs',
+							title: 'thinkNXG Logs',
 							route: {
 								name: 'Site Logs',
 								params: {

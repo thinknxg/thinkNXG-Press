@@ -31,5 +31,5 @@ class PartnerCertificateRequest(Document):
 			},
 		):
 			frappe.throw(
-				f"Certificate Request already exists for user {self.partner_member_name} with course {'ERPNext' if self.course == 'erpnext-distribution' else 'Frappe Framework'}"
+				f"Certificate Request already exists for user {self.partner_member_name} with course {'ERPNext' if self.course == 'erpnext-distribution' else 'thinkNXG Framework'}"
 			)

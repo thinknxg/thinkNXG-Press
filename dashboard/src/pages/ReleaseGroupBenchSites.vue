@@ -11,7 +11,7 @@
 			<Button
 				class="ml-auto min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/sites/version-upgrade"
+				link="https://docs.thinknxg.com/thinknxgcloud/sites/version-upgrade"
 			>
 				Upgrade Now
 			</Button>
@@ -24,7 +24,7 @@
 			<Button
 				class="ml-auto min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/benches/updating_a_bench#bench-provisioning-amp-queueing"
+				link="https://docs.thinknxg.com/thinknxgcloud/benches/updating_a_bench#bench-provisioning-amp-queueing"
 			>
 				Know More
 			</Button>
@@ -203,7 +203,7 @@ export default {
 								<Tooltip text="Apps in this bench may have been patched">
 									<a
 										class="p-1 ml-2 text-ink-gray-7 bg-surface-gray-2 rounded"
-										href="https://docs.frappe.io/cloud/benches/app-patches"
+										href="https://docs.thinknxg.com/thinknxgcloud/benches/app-patches"
 										target="_blank"
 									>
 										<IconHash />
@@ -214,7 +214,7 @@ export default {
 								<Tooltip text="This bench has been updated in place">
 									<a
 										class="p-1 ml-2 text-ink-gray-7 bg-surface-gray-2 rounded"
-										href="https://docs.frappe.io/cloud/in-place-updates"
+										href="https://docs.thinknxg.com/thinknxgcloud/in-place-updates"
 										target="_blank"
 									>
 										<IconStar />

@@ -162,11 +162,11 @@ const columns = computed(() => [
 			<span>
 				To include system package dependencies for your app, define them in your
 				app's
-				<code>pyproject.toml</code>. For more information, refer to the Frappe
+				<code>pyproject.toml</code>. For more information, refer to the thinkNXG
 				Cloud
 				<a
 					class="text-ink-blue-2"
-					href="https://docs.frappe.io/cloud/faq/installing-app-apt-dependencies"
+					href="https://docs.thinknxg.com/thinknxgcloud/faq/installing-app-apt-dependencies"
 					target="_blank"
 				>
 					documentation</a

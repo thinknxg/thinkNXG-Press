@@ -260,7 +260,7 @@ def request_transfer(doc: Document, team_mail_id: str, reason: str | None, title
 	if not to_team:
 		frappe.throw(
 			"We couldn't find an active team with that email. Please check the address and make sure "
-			"the recipient has an active Frappe Cloud account."
+			"the recipient has an active thinkNXG Cloud account."
 		)
 	if to_team == doc.team:
 		frappe.throw(f"This {label} is already owned by the team {team_mail_id}.")

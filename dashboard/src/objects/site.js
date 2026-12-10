@@ -31,7 +31,7 @@ const LOGIN_REASON_PREFIX = 'Investigating '
 // A scheduled action runs as Administrator, which means nothing to a customer.
 // Site.get_archival_details does the same for the banner.
 function getActorName(owner) {
-	return owner === 'Administrator' ? 'Frappe Cloud' : owner
+	return owner === 'Administrator' ? 'thinkNXG Cloud' : owner
 }
 
 // The banner names who and when; the Activity tab carries the reason and the rest.
@@ -682,7 +682,7 @@ export default {
 				childrenRoutes: ['Site Migration'],
 				list: {
 					documentation:
-						'https://docs.frappe.io/cloud/site/site-migrations/introduction-to-site-migration',
+						'https://docs.thinknxg.com/thinknxgcloud/site/site-migrations/introduction-to-site-migration',
 					doctype: 'Site Action',
 					filters: (site) => {
 						return { site: site.doc?.name }
@@ -1060,7 +1060,7 @@ export default {
 							}
 						}
 						const bannerTitle =
-							'Your site is currently on a shared bench. Upgrade to a private bench to configure auto updates and <a href="https://frappecloud.com/shared-hosting#benches" class="underline" target="_blank">more</a>.'
+							'Your site is currently on a shared bench. Upgrade to a private bench to configure auto updates and <a href="https://thinknxgcloud.com#benches" class="underline" target="_blank">more</a>.'
 						return getUpsellBanner(site, bannerTitle)
 					},
 				},

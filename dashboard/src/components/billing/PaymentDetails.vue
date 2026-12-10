@@ -341,7 +341,7 @@ const paymentModeOptions = [
 							h(
 								'a',
 								{
-									href: 'https://frappecloud.com/payment-options',
+									href: 'https://docs.thinknxg.com/thinknxgcloud/billing/payment_options',
 									target: '_blank',
 								},
 								'Alternate Payment Methods',

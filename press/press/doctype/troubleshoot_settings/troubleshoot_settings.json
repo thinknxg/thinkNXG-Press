@@ -44,7 +44,7 @@
 			"reqd": 1
 		},
 		{
-			"description": "How Frappe Cloud's records fit together, and where to look for each kind of problem",
+			"description": "How thinkNXG Cloud's records fit together, and where to look for each kind of problem",
 			"fieldname": "press_map_prompt",
 			"fieldtype": "Long Text",
 			"label": "Press Map Prompt",

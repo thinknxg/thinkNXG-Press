@@ -46,7 +46,7 @@ const props = defineProps({
 })
 defineEmits(['navigate'])
 
-const docsLink = 'https://docs.frappe.io/cloud/billing/disable-account'
+const docsLink = 'https://docs.thinknxg.com/thinknxgcloud/billing/disable-account'
 const team = getTeam()
 
 const activeServers = createResource({

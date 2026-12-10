@@ -30,7 +30,7 @@ frappe.ui.form.on('Incident', {
 						fieldtype: 'Small Text',
 						label: __('Reason'),
 						description: __(
-							'Only stops phone calls to the Frappe Cloud team. Nothing changes for customers: they still see this incident and get its emails and calls.',
+							'Only stops phone calls to the thinkNXG Cloud team. Nothing changes for customers: they still see this incident and get its emails and calls.',
 						),
 						reqd: 1,
 					},
@@ -48,7 +48,7 @@ frappe.ui.form.on('Incident', {
 						fieldtype: 'Small Text',
 						label: __('Reason'),
 						description: __(
-							'Phone calls to the Frappe Cloud team resume for this incident.',
+							'Phone calls to the thinkNXG Cloud team resume for this incident.',
 						),
 						reqd: 1,
 					},

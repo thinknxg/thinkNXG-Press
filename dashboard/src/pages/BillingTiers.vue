@@ -5,7 +5,7 @@
 		<div class="flex flex-col gap-1">
 			<h2 class="text-xl font-semibold text-ink-gray-9">Spending Limits</h2>
 			<p class="text-p-base text-ink-gray-5">
-				These determine your monthly spending limit on Frappe Cloud. You are
+				These determine your monthly spending limit on thinkNXG Cloud. You are
 				automatically moved to a higher tier once your usage and payment history
 				meet the qualifying conditions.
 			</p>
@@ -160,7 +160,7 @@
 								<li>
 									Need a higher limit immediately? Reach out to
 									<a
-										href="https://support.frappe.io"
+										href="https://thinknxg.com/thinkdesk"
 										target="_blank"
 										rel="noopener noreferrer"
 										class="text-ink-blue-3 underline underline-offset-2 hover:text-ink-blue-4"

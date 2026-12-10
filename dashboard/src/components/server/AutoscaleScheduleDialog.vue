@@ -65,7 +65,7 @@
 				<p class="text-ink-gray-6">
 					Please read the
 					<a
-						href="https://docs.frappe.io/cloud/application-server-horizontal-scaling"
+						href="https://docs.thinknxg.com/thinknxgcloud"
 						target="_blank"
 						class="text-ink-gray-9 underline hover:text-ink-gray-7"
 					>

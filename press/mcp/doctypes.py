@@ -44,7 +44,7 @@ DESCRIPTIONS = {
 	"Plan Change": "A change of plan on a site or server, with the old and new plan.",
 	"Press Notification": "A notification shown to the team, often about a failed job.",
 	"Press Role": "A role in the team that limits what its members can see and do.",
-	"Press Settings": "Frappe Cloud's global settings.",
+	"Press Settings": "thinkNXG Cloud's global settings.",
 	"Press Tag": "A tag the team defined for sites, benches or servers.",
 	"Press Webhook": "A webhook the team set up for events.",
 	"Product Trial": "A product that offers trial sites, such as a SaaS app.",

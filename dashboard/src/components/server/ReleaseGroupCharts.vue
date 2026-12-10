@@ -20,7 +20,7 @@
 		</div>
 		<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/bench-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/bench-analytics"
 				title="Memory"
 			>
 				<LineChart
@@ -37,7 +37,7 @@
 				/>
 			</AnalyticsCard>
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/bench-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/bench-analytics"
 				title="CPU"
 			>
 				<LineChart
@@ -56,7 +56,7 @@
 		</div>
 		<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/bench-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/bench-analytics"
 				title="Incoming Network"
 			>
 				<LineChart
@@ -73,7 +73,7 @@
 				/>
 			</AnalyticsCard>
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/bench-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/bench-analytics"
 				title="Outgoing Network"
 			>
 				<LineChart
@@ -92,7 +92,7 @@
 		</div>
 		<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/bench-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/bench-analytics"
 				title="Read Bytes"
 			>
 				<LineChart
@@ -109,7 +109,7 @@
 				/>
 			</AnalyticsCard>
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/bench-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/bench-analytics"
 				title="Write Bytes"
 			>
 				<LineChart

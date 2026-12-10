@@ -41,7 +41,7 @@
 				class="mt-4"
 				type="textarea"
 				variant="outline"
-				placeholder="I am leaving Frappe Cloud because..."
+				placeholder="I am leaving thinkNXG Cloud because..."
 				size="md"
 				v-model="note"
 			/>
@@ -118,17 +118,17 @@ export default {
 	computed: {
 		options() {
 			return [
-				'Frappe Cloud is complex and difficult to use',
-				'Unable to migrate to Frappe Cloud',
+				'thinkNXG Cloud is complex and difficult to use',
+				'Unable to migrate to thinkNXG Cloud',
 				'I prefer self-hosting my instance',
 				'Poor partner experience',
 				'Missing Country Compliance App',
-				'Moved site to another Frappe Cloud account',
-				'Frappe Cloud is too expensive for me',
+				'Moved site to another thinkNXG Cloud account',
+				'thinkNXG Cloud is too expensive for me',
 				'Missing Integration App',
 				'Apps are too complex to use and setup',
 				'Payment issues',
-				'ERPNext is too complex for my needs',
+				'thinkNXG ERP is too complex for my needs',
 				'My reason is not listed here',
 				'I was testing the product',
 			];

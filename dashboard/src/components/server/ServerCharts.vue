@@ -55,7 +55,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#cpu"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#cpu"
 				title="CPU"
 			>
 				<LineChart
@@ -83,7 +83,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#load-average"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#load-average"
 				title="Load Average"
 			>
 				<LineChart
@@ -105,7 +105,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#bench-memory-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#bench-memory-usage"
 				title="Memory"
 			>
 				<LineChart
@@ -124,7 +124,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#bench-memory-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#bench-memory-usage"
 				title="OOM Kills"
 			>
 				<LineChart
@@ -143,7 +143,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#server-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#server-analytics"
 				title="Disk Space"
 			>
 				<LineChart
@@ -162,7 +162,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#server-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#server-analytics"
 				title="Network"
 			>
 				<LineChart
@@ -181,7 +181,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#server-analytics"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#server-analytics"
 				title="Disk I/O"
 			>
 				<LineChart
@@ -222,7 +222,7 @@
 		>
 			<!-- Advanced Charts -->
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				v-if="isServerType('Application Server')"
 				class="sm:col-span-2"
 				title="Request frequency by site"
@@ -242,7 +242,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/site/common-issues/site-slow-504-gateway-timeout"
+				docs="https://docs.thinknxg.com/thinknxgcloud/site/common-issues/site-slow-504-gateway-timeout"
 				v-if="isServerType('Application Server')"
 				class="sm:col-span-2"
 				title="Slowest request by site"
@@ -262,7 +262,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				v-if="isServerType('Application Server')"
 				class="sm:col-span-2"
 				title="Background job frequency by site"
@@ -282,7 +282,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/sites/monitoring#investigating-high-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/sites/monitoring#investigating-high-usage"
 				v-if="isServerType('Application Server')"
 				class="sm:col-span-2"
 				title="Slowest background jobs by site"
@@ -302,7 +302,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				title="Queries"
 				v-if="isDatabaseServer()"
 			>
@@ -331,7 +331,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				title="DB Connections"
 				v-if="isDatabaseServer()"
 			>
@@ -354,7 +354,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				title="Average Row Lock Time"
 				v-if="isDatabaseServer()"
 			>
@@ -374,7 +374,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#very-high-database-server-memory-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#very-high-database-server-memory-usage"
 				title="Buffer Pool Size"
 				v-if="isDatabaseServer()"
 			>
@@ -394,7 +394,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#very-high-database-server-memory-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#very-high-database-server-memory-usage"
 				title="Buffer Pool Size of Total Ram"
 				v-if="isDatabaseServer()"
 			>
@@ -425,7 +425,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#very-high-database-server-memory-usage"
+				docs="https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#very-high-database-server-memory-usage"
 				title="Buffer Pool Miss Percent"
 				v-if="isDatabaseServer()"
 			>
@@ -456,7 +456,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				v-if="isDatabaseServer()"
 				class="sm:col-span-2"
 				title="Frequent Slow queries"
@@ -476,7 +476,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				v-if="isDatabaseServer()"
 				class="sm:col-span-2"
 				title="Slowest queries"
@@ -496,7 +496,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				v-if="isDatabaseServer()"
 				class="sm:col-span-2"
 				title="Frequent Slow queries by query"
@@ -516,7 +516,7 @@
 			</AnalyticsCard>
 
 			<AnalyticsCard
-				docs="https://docs.frappe.io/cloud/faq/mariadb-slow-queries-in-your-site"
+				docs="https://docs.thinknxg.com/thinknxgcloud/faq/mariadb-slow-queries-in-your-site"
 				v-if="isDatabaseServer()"
 				class="sm:col-span-2"
 				title="Slowest queries by query"

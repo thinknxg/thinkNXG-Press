@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build a site-scoped support investigation workflow in Press that helps support agents inspect Frappe Cloud issues using only read-only, allowlisted platform facts.
+Build a site-scoped support investigation workflow in Press that helps support agents inspect thinkNXG Cloud issues using only read-only, allowlisted platform facts.
 
 The only required input is a site name or site domain.
 

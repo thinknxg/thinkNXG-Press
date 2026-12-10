@@ -196,7 +196,7 @@
 			"options": "Dashboard Banner Cluster"
 		},
 		{
-			"default": "function onClickAction(_this) {\n  // _this = { $getDoc, $getDocumentResource, $getListResource, $getResource, $refetchResource }\n  window.open(\"https://docs.frappe.io\", '_blank');\n}",
+			"default": "function onClickAction(_this) {\n  // _this = { $getDoc, $getDocumentResource, $getListResource, $getResource, $refetchResource }\n  window.open(\"https://docs.thinknxg.com/thinknxgcloud\", '_blank');\n}",
 			"depends_on": "eval:!!doc.has_action",
 			"fieldname": "action_script",
 			"fieldtype": "Code",

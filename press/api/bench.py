@@ -17,6 +17,7 @@ from press.access.actions import ReleaseGroupActions
 from press.access.decorators import ensure_can_perform
 from press.api.github import get_access_token, get_branches
 from press.api.site import protected
+from press.branding import sort_sources_by_preferred_owner
 from press.guards import role_guard
 from press.mcp.whitelist import mcp_whitelist
 from press.press.doctype.agent_job.agent_job import job_detail
@@ -548,7 +549,9 @@ def all_apps(name: str):
 	total_installs_by_app = get_total_installs_by_app()
 
 	for app in marketplace_apps:
-		public_app_sources = list(filter(lambda source: source.app == app.app, marketplace_app_sources))
+		public_app_sources = sort_sources_by_preferred_owner(
+			[source for source in marketplace_app_sources if source.app == app.app]
+		)
 
 		if not public_app_sources:
 			app["no_public_releases"] = True
@@ -845,7 +848,7 @@ def validate_app_hashes(apps: list[dict[str, str]]):
 	if has_yanked_apps:
 		frappe.throw(
 			"Some app versions have been yanked and cannot be deployed, please refresh and retry deploy. "
-			'<a href="https://docs.frappe.io/cloud/benches/updating_a_bench#yanked-app-releases" target="_blank">Learn more</a>'
+			'<a href="https://docs.thinknxg.com/thinknxgcloud/benches/updating_a_bench#yanked-app-releases" target="_blank">Learn more</a>'
 		)
 
 

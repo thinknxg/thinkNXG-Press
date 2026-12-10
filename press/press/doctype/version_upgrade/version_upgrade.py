@@ -58,7 +58,7 @@ class VersionUpgrade(Document):
 	def before_insert(self):
 		if frappe.db.get_value("Site", self.site, "fatal_site_update"):
 			frappe.throw(
-				"Site has an fatal update. Please contact support at support.frappe.io to resolve the issue before upgrading."
+				"Site has an fatal update. Please contact support at thinknxg.com/thinkdesk to resolve the issue before upgrading."
 			)
 
 	def after_insert(self):
@@ -137,7 +137,7 @@ class VersionUpgrade(Document):
 		site: "Site" = frappe.get_doc("Site", self.site)
 		if site.fatal_site_update:
 			frappe.throw(
-				"Site has an fatal update. Please contact support at support.frappe.io to resolve the issue before upgrading."
+				"Site has an fatal update. Please contact support at thinknxg.com/thinkdesk to resolve the issue before upgrading."
 			)
 
 		if site.status in TRANSITORY_STATES:

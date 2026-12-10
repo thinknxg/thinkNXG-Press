@@ -7,6 +7,12 @@ import time
 import frappe
 from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
 
+from press import branding
+from press.branding import get_framework_source
+
+# Frappe Version that matches branding.FRAMEWORK_BRANCH (version-16)
+FRAMEWORK_VERSION = "Version 16"
+
 ADMIN_EMAIL = ""
 HOME_DIRECTORY = ""
 CERTBOT_DIRECTORY = os.path.join(HOME_DIRECTORY, ".certbot")
@@ -314,25 +320,26 @@ def setup_plans():
 
 
 def setup_apps():
+	framework = get_framework_source()
 	app = frappe.get_doc(
-		{"doctype": "App", "name": "frappe", "title": "Frappe Framework", "frappe": True}
+		{"doctype": "App", "name": "frappe", "title": branding.FRAMEWORK_TITLE, "frappe": True}
 	).insert()
 	source = frappe.get_doc(
 		{
 			"doctype": "App Source",
 			"app": app.name,
-			"branch": "develop",
-			"repository_url": "https://github.com/frappe/frappe",
+			"branch": framework.branch,
+			"repository_url": framework.repository_url,
 			"public": True,
 			"team": "Administrator",
-			"versions": [{"version": "Nightly"}],
+			"versions": [{"version": FRAMEWORK_VERSION}],
 		}
 	).insert()
 	frappe.get_doc(
 		{
 			"doctype": "Release Group",
-			"title": "Frappe",
-			"version": "Nightly",
+			"title": branding.FRAMEWORK_NAME,
+			"version": FRAMEWORK_VERSION,
 			"team": "Administrator",
 			"apps": [{"app": app.name, "source": source.name}],
 		}

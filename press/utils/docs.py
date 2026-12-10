@@ -1,6 +1,7 @@
 # Copyright (c) 2024, Frappe and contributors
+# Copyright (c) 2026, thinkNXG and contributors
 # For license information, please see license.txt
-"""Frappe Cloud documentation URLs for user-facing error messages.
+"""thinkNXG Cloud documentation URLs for user-facing error messages.
 
 A good error explains what happened, tells the user how to fix it, and — when
 a relevant guide exists — links to the documentation so the user can self-serve.
@@ -12,17 +13,19 @@ when the URL is long enough that inlining it hurts readability.
 
 from __future__ import annotations
 
-DOCS_BASE = "https://docs.frappe.io/cloud"
+from press.branding import DOCS_BASE_URL
+
+DOCS_BASE = DOCS_BASE_URL
 
 # Sites
 CUSTOM_DOMAINS = f"{DOCS_BASE}/sites/custom-domains"
 SITE_CONFIG = f"{DOCS_BASE}/sites/site-config"
 BACKUPS = f"{DOCS_BASE}/sites/backups"
-DATABASE_ACCESS = f"{DOCS_BASE}/sites/database-access"
+DATABASE_ACCESS = f"{DOCS_BASE}/database-users-and-permission-manager"
 CREATE_SITE = f"{DOCS_BASE}/sites/creating-a-new-site"
 VERSION_UPGRADE = f"{DOCS_BASE}/sites/version-upgrade"
 MIGRATE_SITE = f"{DOCS_BASE}/sites/migrate-an-existing-site"
-DELETE_SITE = f"{DOCS_BASE}/sites/delete-site"
+DELETE_SITE = f"{DOCS_BASE}/sites/drop-delete-your-site"
 INSTALL_APP = f"{DOCS_BASE}/installing-an-app"
 
 # Benches
@@ -37,7 +40,7 @@ SERVERS = f"{DOCS_BASE}/servers/servers-introduction"
 SERVER_PLAN = f"{DOCS_BASE}/servers/plan"
 
 # Billing
-BILLING_PLANS = f"{DOCS_BASE}/billing/plans"
+BILLING_PLANS = f"{DOCS_BASE}/pricing"
 BILL_PAYMENTS = f"{DOCS_BASE}/billing/bill-payments"
 PAYMENT_OPTIONS = f"{DOCS_BASE}/billing/payment_options"
 DISABLE_ACCOUNT = f"{DOCS_BASE}/billing/disable-account"
@@ -50,7 +53,7 @@ PAYOUTS = f"{DOCS_BASE}/marketplace/payouts"
 # Team & account
 MANAGE_TEAM = f"{DOCS_BASE}/managing_team_members"
 ROLE_PERMISSIONS = f"{DOCS_BASE}/role-permissions"
-CHILD_TEAMS = f"{DOCS_BASE}/create-child-teams"
+CHILD_TEAMS = f"{DOCS_BASE}/managing_team_members"
 TWO_FACTOR_AUTH = f"{DOCS_BASE}/two-factor-authentication-2fa"
 SUPPORT_ACCESS = f"{DOCS_BASE}/guides/access-request"
 

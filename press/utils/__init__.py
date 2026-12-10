@@ -423,7 +423,7 @@ class RemoteFrappeSite:
 
 		if not res.ok or res.json().get("message") != "pong":
 			frappe.throw(
-				"The Frappe site is invalid or unreachable. Please check the site URL and try again."
+				"The thinkNXG site is invalid or unreachable. Please check the site URL and try again."
 			)
 
 		# Get final redirect URL

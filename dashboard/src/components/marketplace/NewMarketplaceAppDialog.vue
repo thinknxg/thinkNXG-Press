@@ -45,7 +45,7 @@
 						/>
 						<span>
 							Found <strong>{{ this.app.title }}</strong> ({{ this.app.name }}).
-							We will automatically find the compatible Frappe version for this
+							We will automatically find the compatible thinkNXG version for this
 							app.
 						</span>
 					</div>
@@ -61,7 +61,7 @@
 							</span>
 						</div>
 						<Link
-							href="https://frappecloud.com/marketplace/terms"
+							href="https://thinknxg.com/terms"
 							class="font-medium text-blue-600 hover:underline"
 						>
 							Read our Terms and Policy

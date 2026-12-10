@@ -1,6 +1,6 @@
 # press
 
-The Frappe app that runs Frappe Cloud. The dashboard in `../dashboard` talks to
+The Frappe app that runs thinkNXG Cloud. The dashboard in `../dashboard` talks to
 the API in `api/`, and the API acts on the doctypes in `press/doctype/`.
 
 Read [AGENTS.md](../AGENTS.md) for the architecture and the entity hierarchy.

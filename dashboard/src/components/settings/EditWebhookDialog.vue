@@ -42,7 +42,7 @@
 					<p class="mt-1.5 text-sm text-ink-gray-7">
 						<secret>Note:</secret> Secret is optional. Check
 						<a
-							href="https://docs.frappe.io/cloud/webhook-introduction"
+							href="https://docs.thinknxg.com/thinknxgcloud/webhook-introduction"
 							class="underline"
 							target="_blank"
 							>the documentation</a

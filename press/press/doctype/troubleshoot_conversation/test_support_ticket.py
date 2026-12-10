@@ -125,6 +125,7 @@ class TestHelpdeskFiling(FrappeTestCase):
 		super().setUp()
 		self.team = create_test_team()
 		sign_in(self.team.user, self.team.name)
+		frappe.db.set_single_value("Press Settings", "helpdesk_url", "https://support.example.com")
 		frappe.db.set_single_value("Press Settings", "helpdesk_api_key", "key")
 		set_encrypted_password("Press Settings", "Press Settings", "secret", "helpdesk_api_secret")
 		clear_document_cache("Press Settings", "Press Settings")
@@ -145,12 +146,19 @@ class TestHelpdeskFiling(FrappeTestCase):
 
 		method, endpoint = request.call_args.args
 		doc = request.call_args.kwargs["json"]
-		self.assertEqual((method, endpoint), ("POST", "https://support.frappe.io/api/resource/HD Ticket"))
+		self.assertEqual((method, endpoint), ("POST", "https://support.example.com/api/resource/HD Ticket"))
 		self.assertEqual(
 			(doc["raised_by"], doc["source"], doc["custom_app"]), (self.team.user, "Portal", "Frappe Cloud")
 		)
 		self.assertIn("<strong>Checked</strong>", doc["description"])
-		self.assertEqual(url, "https://support.frappe.io/helpdesk/my-tickets/81234")
+		self.assertEqual(url, "https://support.example.com/helpdesk/my-tickets/81234")
+
+	def test_helpdesk_without_a_url_is_not_set_up_so_tickets_never_go_to_a_default_host(self):
+		frappe.db.set_single_value("Press Settings", "helpdesk_url", None)
+		clear_document_cache("Press Settings", "Press Settings")
+		self.assertFalse(helpdesk.is_set_up())
+		with self.assertRaisesRegex(frappe.ValidationError, "Helpdesk isn't set up"):
+			helpdesk.Helpdesk()
 
 	def test_a_refusal_names_helpdesks_reason(self):
 		reason = "User <strong>bot</strong> does not have doctype access via role permission for document HD Ticket"

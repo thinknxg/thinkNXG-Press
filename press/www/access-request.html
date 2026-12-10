@@ -20,8 +20,8 @@
 			<div class="alert alert-danger" role="alert">{{ error_message | e }}</div>
 			{%- endif %}
 			<p class="text-muted">
-				<strong>{{ access.requested_by | e }}</strong> from Frappe support has requested access
-				to your resources. Accept only if you asked Frappe for help with them.
+				<strong>{{ access.requested_by | e }}</strong> from thinkNXG Cloud support has requested access
+				to your resources. Accept only if you asked thinkNXG Cloud for help with them.
 			</p>
 
 			<dl>
@@ -63,19 +63,19 @@
 			{%- elif state == "Accepted" and access.access_expired %}
 			<h1>Access ended</h1>
 			<p class="text-muted">
-				Frappe support could access your resources until {{ allowed_till }}. That time has passed.
+				thinkNXG Cloud support could access your resources until {{ allowed_till }}. That time has passed.
 			</p>
 
 			{%- elif state == "Accepted" %}
 			<h1>Access accepted</h1>
 			<p class="text-muted">
-				Frappe support can access your resources until {{ allowed_till }}. You can revoke access
+				thinkNXG Cloud support can access your resources until {{ allowed_till }}. You can revoke access
 				at any time from {{ dashboard_link() }} in the dashboard.
 			</p>
 
 			{%- elif state == "Rejected" %}
 			<h1>Access rejected</h1>
-			<p class="text-muted">Frappe support cannot access your resources. You can close this tab.</p>
+			<p class="text-muted">thinkNXG Cloud support cannot access your resources. You can close this tab.</p>
 
 			{%- elif state in ("Revoked", "Forfeited", "Expired") %}
 			<h1>Request closed</h1>

@@ -56,10 +56,10 @@ def suspend_sites_and_send_email(team):
 	if sites:
 		frappe.sendmail(
 			recipients=get_communication_info("Email", "Billing", "Team", team.name),
-			subject="Your sites have been suspended on Frappe Cloud",
+			subject="Your sites have been suspended on thinkNXG Cloud",
 			template="suspended_sites",
 			args={
-				"subject": "Your sites have been suspended on Frappe Cloud",
+				"subject": "Your sites have been suspended on thinkNXG Cloud",
 				"sites": sites,
 			},
 		)

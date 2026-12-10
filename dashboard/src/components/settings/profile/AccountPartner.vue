@@ -1,7 +1,7 @@
 <template>
 	<Card
 		v-if="!$team.doc?.erpnext_partner"
-		title="Frappe Partner"
+		title="thinkNXG Partner"
 		subtitle="Manage partner access to your account"
 		class="mx-auto max-w-3xl"
 	>
@@ -25,7 +25,7 @@
 			class="text-base font-medium text-ink-gray-7"
 			v-if="!$team.doc?.partner_email"
 		>
-			Have a Frappe Partner Referral Code? Click on
+			Have a thinkNXG Partner Referral Code? Click on
 			<strong>Add Partner Code</strong> to link with your Partner team.
 		</span>
 		<div class="prose-sm flex flex-col" v-else>

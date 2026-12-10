@@ -26,7 +26,7 @@ def sync_product_site_user(**data):
 
 	if not frappe.db.exists("Site", site):
 		frappe.throw(
-			"The site does not seem to exist. Please <a href='https://docs.frappe.io/cloud/sites/creating-a-new-site'>create a new site</a> or reach out to us at <a href='https://support.frappe.io/'>support.frappe.io</a> if you don't think this should be expected."
+			"The site does not seem to exist. Please <a href='https://docs.thinknxg.com/thinknxgcloud/sites/creating-a-new-site'>create a new site</a> or reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a> if you don't think this should be expected."
 		)
 
 	if not site_token:

@@ -414,7 +414,7 @@ def get_app_info(owner: str, repository: str, branch: str, installation: str | N
 	if "pyproject.toml" not in tree:
 		reason = "pyproject.toml does not exist in app directory."
 		frappe.throw(
-			f"This repository isn't a valid Frappe app. {reason} Please add a pyproject.toml at the app's root and try again. {docs.doc_link(docs.CUSTOM_APP)}."
+			f"This repository isn't a valid thinkNXG app. {reason} Please add a pyproject.toml at the app's root and try again. {docs.doc_link(docs.CUSTOM_APP)}."
 		)
 
 	app_name, title = _get_app_name_and_title_from_hooks(
@@ -548,9 +548,9 @@ def _get_compatible_frappe_version_from_pyproject(
 
 	if not compatible_frappe_version:
 		frappe.throw(
-			f"Could not find a compatible Frappe version in pyproject.toml for app '{repository}'. "
+			f"Could not find a compatible thinkNXG Framework version in pyproject.toml for app '{repository}'. "
 			"Please ensure '[tool.bench.frappe-dependencies]' is defined. "
-			"Click <a class='underline' href='https://docs.frappe.io/cloud/benches/custom-app#note'>here</a> for more details."
+			"Click <a class='underline' href='https://docs.thinknxg.com/thinknxgcloud/benches/custom-app#note'>here</a> for more details."
 		)
 		raise  # for mypy: NoReturn
 

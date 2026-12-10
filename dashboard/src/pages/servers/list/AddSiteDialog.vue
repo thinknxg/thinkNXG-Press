@@ -131,7 +131,7 @@ const submitForm = () => {
 				</div>
 
 				<TextInput
-					placeholder="Search for any Frappe app"
+					placeholder="Search for any thinkNXG app"
 					v-model="searchQuery"
 					:debounce="500"
 				>
@@ -205,8 +205,8 @@ const submitForm = () => {
 					</span>
 
 					<p class="text-ink-gray-5">
-						Support covers only issues of Frappe apps and not functional
-						queries. You can raise a support ticket for Frappe Cloud issues
+						Support covers only issues of thinkNXG apps and not functional
+						queries. You can raise a support ticket for thinkNXG Cloud issues
 						anytime.
 					</p>
 				</div>
@@ -215,7 +215,7 @@ const submitForm = () => {
 			<div class="flex gap-2 mt-5">
 				<a
 					class="flex items-center gap-2 text-ink-gray-5"
-					href="https://docs.frappe.io/cloud/installing-an-app#sites-on-private-bench-groups"
+					href="https://docs.thinknxg.com/thinknxgcloud/installing-an-app#sites-on-private-bench-groups"
 					v-if="formType == 'addApps'"
 				>
 					<LucideInfo class="size-4" />

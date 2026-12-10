@@ -18,7 +18,7 @@
 			<Button
 				class="ml-auto min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/storage-addons"
+				link="https://docs.thinknxg.com/thinknxgcloud/storage-addons"
 			>
 				More Info
 			</Button>
@@ -40,7 +40,7 @@
 			<Button
 				class="ml-auto min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/faq/site#my-site-is-suspended-what-do-i-do"
+				link="https://docs.thinknxg.com/thinknxgcloud/faq/site#my-site-is-suspended-what-do-i-do"
 			>
 				More Info
 			</Button>
@@ -62,7 +62,7 @@
 			<Button
 				class="ml-2 min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/faq/site#my-site-is-suspended-what-do-i-do"
+				link="https://docs.thinknxg.com/thinknxgcloud/faq/site#my-site-is-suspended-what-do-i-do"
 			>
 				More Info
 			</Button>
@@ -92,7 +92,7 @@
 			<Button
 				class="ml-auto min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/daily-usage-limit-reached"
+				link="https://docs.thinknxg.com/thinknxgcloud/daily-usage-limit-reached"
 			>
 				More Info
 			</Button>
@@ -114,7 +114,7 @@
 			<Button
 				class="ml-auto min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/sites/version-upgrade"
+				link="https://docs.thinknxg.com/thinknxgcloud/sites/version-upgrade"
 			>
 				Upgrade Now
 			</Button>
@@ -228,7 +228,7 @@
 						<Tooltip text="How is Compute calculated?">
 							<Button
 								variant="ghost"
-								link="https://docs.frappe.io/cloud/billing/how-is-cpu-usage-compute-calculated-and-throttled"
+								link="https://docs.thinknxg.com/thinknxgcloud"
 								icon="help-circle"
 							/>
 						</Tooltip>
@@ -310,7 +310,7 @@
 										: 0) >= 80
 								"
 								variant="ghost"
-								link="https://docs.frappe.io/cloud/faq/site#what-is-using-up-all-my-database-size"
+								link="https://docs.thinknxg.com/thinknxgcloud/faq/site#what-is-using-up-all-my-database-size"
 								icon="help-circle"
 							/>
 							<Button
@@ -589,7 +589,7 @@ export default {
 			const benefits = plan
 				? `Plans from ${this.$format.planTitle(plan)}/mo in this region allow a private bench`
 				: 'Upgrade plan to enjoy more benefits'
-			return `Your site is currently on a shared bench. ${benefits}. <a href='https://frappecloud.com/shared-hosting#benches' class='underline' target='_blank'>Learn more</a>.`
+			return `Your site is currently on a shared bench. ${benefits}. <a href='https://thinknxgcloud.com#benches' class='underline' target='_blank'>Learn more</a>.`
 		},
 		siteInformation() {
 			return [

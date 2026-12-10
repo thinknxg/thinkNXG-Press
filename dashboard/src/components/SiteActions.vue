@@ -169,7 +169,7 @@ export default {
 		},
 		openSiteMigrationsDoc() {
 			window.open(
-				'https://docs.frappe.io/cloud/site/site-migrations/introduction-to-site-migration',
+				'https://docs.thinknxg.com/thinknxgcloud/site/site-migrations/introduction-to-site-migration',
 				'_blank',
 			)
 		},

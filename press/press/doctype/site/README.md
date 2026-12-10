@@ -1,6 +1,6 @@
 # Site
 
-A Frappe site. The core product of Frappe Cloud — what customers create, pay for, and use. Lives on a `Bench` (and therefore on a `Server` + `DatabaseServer`). Belongs to a `Team`.
+A Frappe site. The core product of thinkNXG Cloud — what customers create, pay for, and use. Lives on a `Bench` (and therefore on a `Server` + `DatabaseServer`). Belongs to a `Team`.
 
 ## Status lifecycle
 

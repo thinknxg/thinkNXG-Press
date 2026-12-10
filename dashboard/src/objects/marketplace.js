@@ -509,7 +509,7 @@ export default {
 					condition: () => app.doc.status === "Draft",
 					onClick() {
 						window.open(
-							"https://docs.frappe.io/cloud/marketplace/marketplace-guidelines",
+							"https://docs.thinknxg.com/thinknxgcloud/marketplace/marketplace-guidelines",
 							"_blank",
 						);
 					},

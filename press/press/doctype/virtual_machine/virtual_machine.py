@@ -247,7 +247,7 @@ class VirtualMachine(Document):
 
 		if self.cloud_provider != "AWS EC2":
 			frappe.throw(
-				"Frappe Cloud allows Data disk snapshots for servers provided by AWS Only. Any other regions like OCI and Hetzner do not have Data disk snapshots."
+				"thinkNXG Cloud allows Data disk snapshots for servers provided by AWS Only. Any other regions like OCI and Hetzner do not have Data disk snapshots."
 			)
 
 		# Ensure the disk snapshot is Completed

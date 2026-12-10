@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isTrustedRepositoryOwner } from '@/branding';
 import { ref, computed, reactive } from 'vue'
 import { Dialog, TextInput, Button, Checkbox, createResource } from 'frappe-ui'
 import ServerIcon from './ServerIcon.vue'
@@ -99,7 +100,7 @@ const installableApps = createResource({
 			return app
 		})
 
-		return tmp.filter((app) => app.source?.repository_owner === 'frappe')
+		return tmp.filter((app) => isTrustedRepositoryOwner(app.source?.repository_owner))
 	},
 	auto: true,
 	params: { name: props.bench.name },
@@ -129,7 +130,7 @@ const filteredApps = computed(() => {
 			</div>
 
 			<TextInput
-				placeholder="Search for any Frappe app"
+				placeholder="Search for any thinkNXG app"
 				v-model="searchQuery"
 				class="w-[calc(50%-8px)]"
 			>
@@ -168,7 +169,7 @@ const filteredApps = computed(() => {
 			<div class="flex col-span-full justify-between items-center mt-6">
 				<a
 					class="flex items-center gap-2 text-ink-gray-5"
-					href="https://docs.frappe.io/cloud/installing-an-app#sites-on-private-bench-groups"
+					href="https://docs.thinknxg.com/thinknxgcloud/installing-an-app#sites-on-private-bench-groups"
 				>
 					<LucideInfo class="size-4" />
 					Looking for Marketplace Apps?

@@ -2437,7 +2437,9 @@ Latest binlog : {latest_binlog.get("name", "")} - {last_binlog_size_mb} MB {last
 
 		self.publish_storage_update()
 		if is_failed:
-			frappe.throw("Failed to purge binlogs. Reach out to support.frappe.io if the issue persists.")
+			frappe.throw(
+				"Failed to purge binlogs. Reach out to thinknxg.com/thinkdesk if the issue persists."
+			)
 
 	def purge_binlogs_by_configured_size_limit(self):
 		if not self.auto_purge_binlog_based_on_size:

@@ -4,7 +4,7 @@
 			<p class="text-base text-ink-gray-7">
 				Please refer to the
 				<a
-					href="https://docs.frappe.io/cloud/database-server-actions#performance-schema"
+					href="https://docs.thinknxg.com/thinknxgcloud/database-server-actions#performance-schema"
 					target="_blank"
 					class="underline"
 					>documentation to enable Performance Schema</a
@@ -12,8 +12,8 @@
 			</p>
 			<p class="text-base text-ink-gray-7">
 				For any other concern, raise a support ticket on
-				<a href="https://support.frappe.io/" target="_blank" class="underline"
-					>support.frappe.io</a
+				<a href="https://thinknxg.com/thinkdesk" target="_blank" class="underline"
+					>thinknxg.com/thinkdesk</a
 				>
 			</p>
 		</template>
@@ -24,7 +24,7 @@
 			<p class="text-base text-ink-gray-7">
 				This feature is only available on a
 				<a
-					href="https://frappe.io/cloud/servers"
+					href="https://thinknxgcloud.com"
 					target="_blank"
 					class="underline"
 					>dedicated server</a

@@ -1,6 +1,6 @@
 ## Press SaaS API
 
-These APIs has been introduced with the release of SaaS v2. It will provide a interface to communicate back to Frappe Cloud from deployed site.
+These APIs has been introduced with the release of SaaS v2. It will provide a interface to communicate back to thinkNXG Cloud from deployed site.
 
 
 ### Authentication using secret token

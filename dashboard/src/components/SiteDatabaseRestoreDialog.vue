@@ -11,7 +11,7 @@
 					Each file can be up to 5 GB. For larger files, use the
 					<a
 						class="underline"
-						href="https://docs.frappe.io/cloud/sites/migrate-an-existing-site#migrate-using-fc-restore-cli"
+						href="https://docs.thinknxg.com/thinknxgcloud/sites/migrate-an-existing-site#migrate-using-fc-restore-cli"
 						target="_blank"
 						>FC Restore CLI</a
 					>.

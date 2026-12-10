@@ -58,7 +58,7 @@ export default {
 						format(value) {
 							return value == 'frappe-developer-certification'
 								? 'Framework'
-								: 'ERPNext';
+								: 'thinkNXG ERP';
 						},
 						width: 0.5,
 					},

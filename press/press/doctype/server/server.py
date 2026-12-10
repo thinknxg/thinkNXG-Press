@@ -1708,7 +1708,7 @@ class BaseServer(Document, TagHelpers):
 
 		if not (team.default_payment_method or team.get_balance()):
 			frappe.throw(
-				"Cannot change plan: please add a card or prepaid credits to your billing account on Frappe Cloud."
+				"Cannot change plan: please add a card or prepaid credits to your billing account on thinkNXG Cloud."
 			)
 
 		if is_limits_exceeded(new_plan.price_usd):
@@ -1724,7 +1724,7 @@ class BaseServer(Document, TagHelpers):
 			)
 		if not cluster.check_quota(new_plan.instance_type, virtual_machine=self.virtual_machine):
 			frappe.throw(
-				f"Insufficient quota to resize to {new_plan.instance_type} in this region. Please try again after a few hours or reach out at support.frappe.io."
+				f"Insufficient quota to resize to {new_plan.instance_type} in this region. Please try again after a few hours or reach out at thinknxg.com/thinkdesk."
 			)
 
 		if self.provider == "Hetzner" and self.virtual_machine:
@@ -4900,7 +4900,7 @@ class Server(BaseServer):
 		expected_downtime: str,
 		reason: str = "It runs on DigitalOcean and has reached its disk capacity limits.",
 		recommended_destination: str | None = None,
-		action_url: str = "https://cloud.frappe.io/dashboard",
+		action_url: str = "https://thinknxgcloud.com/dashboard",
 		duplicate_window_days: int = 15,
 		verbose: bool = False,
 	):

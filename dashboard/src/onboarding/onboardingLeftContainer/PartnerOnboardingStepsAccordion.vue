@@ -94,7 +94,7 @@ const isRegistrationComplete = computed(() => {
 const steps = computed(() => [
 	{
 		value: 'step-register',
-		title: 'Register as a Frappe Partner',
+		title: 'Register as a thinkNXG Partner',
 		required: true,
 		status: isRegistrationComplete.value ? 'completed' : 'pending',
 		description: null,
@@ -116,7 +116,7 @@ const steps = computed(() => [
 		required: true,
 		status: onboarding.isProfileComplete.value ? 'completed' : 'pending',
 		description:
-			'Before you continue, we need to know more about your company to understand how your company can benefit from becoming a Frappe Partner.',
+			'Before you continue, we need to know more about your company to understand how your company can benefit from becoming a thinkNXG Partner.',
 		link: null,
 		summaryRight: null,
 		actionLabel:
@@ -162,7 +162,7 @@ const steps = computed(() => [
 	},
 	{
 		value: 'step-mrr',
-		title: `Reach ${mrrTargetLabel.value} MRR on Frappe Cloud`,
+		title: `Reach ${mrrTargetLabel.value} MRR on thinkNXG Cloud`,
 		required: true,
 		status: onboarding.isMRRRequirementComplete.value ? 'completed' : 'pending',
 		description:

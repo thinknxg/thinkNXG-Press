@@ -6,7 +6,7 @@
 				<Button
 					icon="help-circle"
 					variant="ghost"
-					:link="'https://docs.frappe.io/cloud/servers/guidelines-for-choosing-a-server-plan#load-average'"
+					:link="'https://docs.thinknxg.com/thinknxgcloud/servers/guidelines-for-choosing-a-server-plan#load-average'"
 				/>
 				<router-link
 					class="text-base text-ink-gray-6 hover:text-ink-gray-7"

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Frappe and contributors
 # For license information, please see license.txt
 
-"""Frappe's Helpdesk at support.frappe.io: its new ticket form, and filing a ticket the user wrote."""
+"""The Helpdesk (thinkDesk) set in Press Settings: its new ticket form, and filing a ticket the user wrote."""
 
 import json
 import re
@@ -10,11 +10,10 @@ import frappe
 import requests
 from frappe.utils import md_to_html
 
-DEFAULT_URL = "https://support.frappe.io"
 TEMPLATE = "Default"
 GET_TEMPLATE = "helpdesk.helpdesk.doctype.hd_ticket_template.api.get_one"
 TIMEOUT_SECONDS = 30
-FOOTER = "<p><em>Written with the Troubleshoot assistant in the Frappe Cloud dashboard.</em></p>"
+FOOTER = "<p><em>Written with the Troubleshoot assistant in the thinkNXG Cloud dashboard.</em></p>"
 # Helpdesk's Field Dependency feature writes these into each generated form script
 CHANGE_HANDLER = re.compile(r"(\w+)\s*:\s*\(newVal\)\s*=>\s*update_(\w+)\(newVal\)")
 OPTIONS_JSON = re.compile(r"^//JSON: (\".*\")\s*$", re.MULTILINE)
@@ -23,7 +22,9 @@ OPTIONS_JSON = re.compile(r"^//JSON: (\".*\")\s*$", re.MULTILINE)
 def is_set_up() -> bool:
 	settings = frappe.get_cached_doc("Press Settings")
 	return bool(
-		settings.helpdesk_api_key and settings.get_password("helpdesk_api_secret", raise_exception=False)
+		settings.helpdesk_url
+		and settings.helpdesk_api_key
+		and settings.get_password("helpdesk_api_secret", raise_exception=False)
 	)
 
 
@@ -34,7 +35,7 @@ class Helpdesk:
 		if not is_set_up():
 			frappe.throw("Helpdesk isn't set up. Fill in the Helpdesk section of Press Settings.")
 		settings = frappe.get_cached_doc("Press Settings")
-		self.url = (settings.helpdesk_url or DEFAULT_URL).rstrip("/")
+		self.url = settings.helpdesk_url.rstrip("/")
 		secret = settings.get_password("helpdesk_api_secret")
 		self.headers = {"Authorization": f"token {settings.helpdesk_api_key}:{secret}"}
 

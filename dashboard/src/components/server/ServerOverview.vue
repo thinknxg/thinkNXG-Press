@@ -24,7 +24,7 @@
 			<Button
 				class="ml-2 min-w-[7rem]"
 				variant="outline"
-				link="https://docs.frappe.io/cloud/storage-addons"
+				link="https://docs.thinknxg.com/thinknxgcloud/storage-addons"
 			>
 				More Info
 			</Button>

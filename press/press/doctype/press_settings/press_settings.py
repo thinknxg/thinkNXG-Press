@@ -55,6 +55,10 @@ class PressSettings(Document):
 		backup_rotation_scheme: DF.Literal["FIFO", "Grandfather-father-son"]
 		bench_configuration: DF.Code
 		branch: DF.Data | None
+		brand_cloud_name: DF.Data | None
+		brand_docs_base_url: DF.Data | None
+		brand_framework_name: DF.Data | None
+		brand_support_url: DF.Data | None
 		build_directory: DF.Data | None
 		build_server: DF.Link | None
 		central_migration_server: DF.Link | None
@@ -126,6 +130,7 @@ class PressSettings(Document):
 		default_apps: DF.Table[AppGroup]
 		default_dedicated_server_site_warranty_change_cooldown: DF.Int
 		default_dedicated_server_site_warranty_quota: DF.Int
+		default_github_organization: DF.Data | None
 		default_outgoing_id: DF.Data | None
 		default_outgoing_pass: DF.Data | None
 		default_server_plan_type: DF.Link | None
@@ -170,6 +175,8 @@ class PressSettings(Document):
 		frappe_url: DF.Data | None
 		frappeio_api_key: DF.Data | None
 		frappeio_api_secret: DF.Password | None
+		framework_branch: DF.Data | None
+		framework_repository_url: DF.Data | None
 		free_credits_inr: DF.Currency
 		free_credits_usd: DF.Currency
 		github_access_token: DF.Data | None
@@ -277,6 +284,7 @@ class PressSettings(Document):
 		troubleshoot_context_tokens: DF.Int
 		troubleshoot_model: DF.Data | None
 		troubleshoot_provider: DF.Literal["OpenAI", "Anthropic"]
+		trusted_repository_owners: DF.SmallText | None
 		twilio_account_sid: DF.Data | None
 		twilio_api_key_secret: DF.Password | None
 		twilio_api_key_sid: DF.Data | None
@@ -390,15 +398,15 @@ class PressSettings(Document):
 	@frappe.whitelist()
 	def get_github_app_manifest(self):
 		if frappe.conf.developer_mode:
-			app_name = f"Frappe Cloud {frappe.generate_hash(length=6).upper()}"
+			app_name = f"thinkNXG Cloud {frappe.generate_hash(length=6).upper()}"
 		else:
-			app_name = "Frappe Cloud"
+			app_name = "thinkNXG Cloud"
 		return {
 			"name": app_name,
 			"url": "https://frappe.cloud",
 			"hook_attributes": {"url": get_url("api/method/press.api.github.hook")},
 			"redirect_url": get_url("github/redirect"),
-			"description": "Managed Frappe Hosting",
+			"description": "Managed thinkNXG Hosting",
 			"public": True,
 			"default_events": ["create", "push", "release"],
 			"default_permissions": {"contents": "read"},

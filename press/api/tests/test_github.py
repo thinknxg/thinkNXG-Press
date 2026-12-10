@@ -13,7 +13,9 @@ from frappe.tests.utils import FrappeTestCase
 
 class TestCompatibleFrappeVersionFromPyproject(FrappeTestCase):
 	def test_pyproject_without_frappe_dependency_is_rejected(self):
-		with self.assertRaisesRegex(frappe.ValidationError, "Could not find a compatible Frappe version"):
+		with self.assertRaisesRegex(
+			frappe.ValidationError, "Could not find a compatible thinkNXG Framework version"
+		):
 			self._get_compatible_frappe_version('[project]\nname = "app"\n')
 
 	def test_pyproject_with_frappe_dependency_returns_version_spec(self):

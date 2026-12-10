@@ -25,7 +25,7 @@
 		<LucideAlertTriangle class="mx-auto mb-4 h-6 w-6 text-red-600" />
 		<p>
 			Your spending limit has been exceeded. Please
-			<a href="https://support.frappe.io" target="_blank">contact support</a> to
+			<a href="https://thinknxg.com/thinkdesk" target="_blank">contact support</a> to
 			increase your limit.
 		</p>
 	</div>
@@ -95,7 +95,7 @@
 							</h2>
 							<div>
 								<Button
-									link="https://docs.frappe.io/cloud/servers/provider-comparision"
+									link="https://docs.thinknxg.com/thinknxgcloud/servers/provider-comparision"
 									variant="ghost"
 									size="sm"
 								>
@@ -150,7 +150,7 @@
 					<AlertBanner
 						v-if="serverProvider == 'Frappe Compute'"
 						type="warning"
-						title="Frappe Compute is currently experimental. <a href='https://docs.frappe.io/cloud/frappe-compute/what-is-this-new-frappe-provider' target='_blank' style='font-weight: bold; text-decoration: underline;'>Learn more</a> about what this means."
+						title="Frappe Compute is currently experimental. <a href='https://docs.thinknxg.com/thinknxgcloud/frappe-compute/what-is-this-new-frappe-provider' target='_blank' style='font-weight: bold; text-decoration: underline;'>Learn more</a> about what this means."
 					/>
 					<!-- Chose Region -->
 					<div
@@ -242,7 +242,7 @@
 							</h2>
 							<div>
 								<Button
-									link="https://frappecloud.com/pricing#dedicated"
+									link="https://docs.thinknxg.com/thinknxgcloud/pricing#dedicated"
 									variant="ghost"
 								>
 									<template #prefix>
@@ -311,7 +311,7 @@
 
 									<div v-if="!unifiedServer">
 										<Button
-											link="https://docs.frappe.io/cloud/servers/instance-types"
+											link="https://docs.thinknxg.com/thinknxgcloud/servers/instance-types"
 											variant="ghost"
 											size="sm"
 										>
@@ -326,7 +326,7 @@
 									</div>
 									<div v-else>
 										<Button
-											link="https://docs.frappe.io/cloud/servers/instance-types#unified-server"
+											link="https://docs.thinknxg.com/thinknxgcloud/servers/instance-types#unified-server"
 											variant="ghost"
 											size="sm"
 										>
@@ -405,7 +405,7 @@
 							<AlertBanner
 								v-if="onSharedInstance"
 								type="warning"
-								title="A shared instance can have variable performance, and we give only limited support for it. We do not recommend it for production workloads. <a href='https://docs.frappe.io/cloud/servers/instance-types#limited-support' target='_blank' style='font-weight: bold; text-decoration: underline;'>Read what this means</a>."
+								title="A shared instance can have variable performance, and we give only limited support for it. We do not recommend it for production workloads. <a href='https://docs.thinknxg.com/thinknxgcloud/servers/instance-types#limited-support' target='_blank' style='font-weight: bold; text-decoration: underline;'>Read what this means</a>."
 							/>
 
 							<!-- App Server Plans -->
@@ -438,7 +438,7 @@
 									</h2>
 									<div>
 										<Button
-											link="https://docs.frappe.io/cloud/servers/instance-types"
+											link="https://docs.thinknxg.com/thinknxgcloud/servers/instance-types"
 											variant="ghost"
 											size="sm"
 										>
@@ -776,7 +776,7 @@
 							type="checkbox"
 							size="sm"
 							variant="subtle"
-							:label="`I agree that the laws of the selected region apply to both me and Frappe.`"
+							:label="`I agree that the laws of the selected region apply to both me and thinkNXG.`"
 							v-model="agreedToRegionConsent"
 						/>
 
@@ -1001,7 +1001,7 @@
 			Or you can
 			<a
 				class="underline"
-				href="https://frappecloud.com/support"
+				href="https://thinknxg.com/thinkdesk"
 				target="_blank"
 				>contact support</a
 			>

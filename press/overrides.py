@@ -65,7 +65,7 @@ FRAPPE_EMPLOYEE_EMAIL_DOMAINS = ("@frappe.io", "@erpnext.com")
 FRAPPE_IO_LOGIN_ROUTE = "/f-login"
 FRAPPE_IO_LOGIN_REQUIRED = (
 	"Frappe employees must log in with frappe.io. Double-click the "
-	'<img src="/assets/press/images/frappecloud-logo.png" alt="cloud" '
+	'<img src="/assets/press/images/thinknxg-mark.png" alt="thinkNXG Cloud" '
 	'style="display: inline; height: 1.25em; vertical-align: text-bottom"> icon above.'
 )
 

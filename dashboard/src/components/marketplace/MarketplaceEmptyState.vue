@@ -11,7 +11,7 @@
 			Publish your app on the Marketplace
 		</h3>
 		<p class="mt-2 text-base leading-relaxed text-ink-gray-6">
-			Built a Frappe app? List it on the Frappe Cloud Marketplace so other
+			Built a thinkNXG app? List it on the thinkNXG Cloud Marketplace so other
 			users can find and install it. You can offer it for free or as a paid
 			app.
 		</p>
@@ -19,7 +19,7 @@
 			class="mt-5"
 			variant="solid"
 			label="Learn how publishing works"
-			link="https://docs.frappe.io/cloud/marketplace/publishing-an-app-to-marketplace"
+			link="https://docs.thinknxg.com/thinknxgcloud/marketplace/publishing-an-app-to-marketplace"
 		>
 			<template #suffix><lucide-external-link class="size-3.5" /></template>
 		</Button>

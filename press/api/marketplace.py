@@ -171,7 +171,7 @@ def create_site_on_public_bench(
 			group = group[0].name
 		else:
 			frappe.throw(
-				"We couldn't find a compatible bench group for the selected apps. Please make sure the apps share a common Frappe version, or pick a different combination of apps."
+				"We couldn't find a compatible bench group for the selected apps. Please make sure the apps share a common thinkNXG Framework version, or pick a different combination of apps."
 			)
 
 	site = frappe.get_doc(
@@ -689,7 +689,7 @@ def options_for_marketplace_app() -> list[dict]:  # noqa: C901
 	filtered_apps = []
 
 	for version in versions:
-		# Remove Frappe Framework
+		# Remove thinkNXG Framework
 		version["apps"] = [app for app in version["apps"] if app["name"] != "frappe"]
 
 		for app in version["apps"]:

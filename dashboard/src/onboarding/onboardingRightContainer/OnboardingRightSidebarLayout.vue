@@ -4,23 +4,23 @@ import OnboardingRightSidebarHeader from '@/onboarding/onboardingRightContainer/
 const resources = [
 	{
 		title: 'Benefits of becoming a partner',
-		link: 'https://docs.frappe.io/partner-guide/why-partner',
+		link: 'https://docs.thinknxg.com/thinknxgcloud',
 	},
 	{
 		title: 'Partner program guide',
-		link: 'https://docs.frappe.io/partner-guide/guide-for-new-partners',
+		link: 'https://docs.thinknxg.com/thinknxgcloud',
 	},
 	{
 		title: 'Certifications guide',
-		link: 'https://docs.frappe.io/school/partner-certification',
+		link: 'https://docs.thinknxg.com/thinknxgcloud',
 	},
 	{
-		title: 'Getting started with Frappe Cloud',
-		link: 'https://frappe.io/cloud',
+		title: 'Getting started with thinkNXG Cloud',
+		link: 'https://thinknxgcloud.com',
 	},
 	{
 		title: 'Partnership tiers guide',
-		link: 'https://frappe.io/partners/plans',
+		link: 'https://thinknxg.com/partners/become',
 	},
 ]
 </script>
@@ -58,10 +58,10 @@ const resources = [
 			<p class="text-p-sm leading-5 text-ink-gray-6">
 				Questions? Contact
 				<a
-					href="mailto:sales@frappe.io"
+					href="mailto:sales@kreatao.com"
 					class="font-medium text-ink-gray-8 underline"
 				>
-					sales@frappe.io
+					sales@kreatao.com
 				</a>
 			</p>
 		</div>

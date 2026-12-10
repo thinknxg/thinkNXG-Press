@@ -205,7 +205,7 @@ def _build_category_results(findings: list[dict]) -> list[CheckResult]:
 
 	The result check will be like this:
 	{"occurrences": [
-		{"rule_id": "frappe-manual-commit", "path": "example_app/example_app/api/v2/auto_gen_api.py", "start": {"line": 535, "col": 5, "offset": 18356}, "end": {"line": 535, "col": 23, "offset": 18374}, "message": "Manually commiting a transaction is highly discouraged. Read about the transaction model implemented by Frappe Framework before adding manual commits: https://frappeframework.com/docs/user/en/api/database#database-transaction-model If you think manual commit is required then add a comment explaining why and `// nosemgrep` on the same line.", "severity": "ERROR"}]}
+		{"rule_id": "frappe-manual-commit", "path": "example_app/example_app/api/v2/auto_gen_api.py", "start": {"line": 535, "col": 5, "offset": 18356}, "end": {"line": 535, "col": 23, "offset": 18374}, "message": "Manually commiting a transaction is highly discouraged. Read about the transaction model implemented by thinkNXG Framework before adding manual commits: https://frappeframework.com/docs/user/en/api/database#database-transaction-model If you think manual commit is required then add a comment explaining why and `// nosemgrep` on the same line.", "severity": "ERROR"}]}
 	"""
 
 	findings_by_category: dict[str, list[dict]] = {category: [] for category in EXPECTED_CATEGORIES}

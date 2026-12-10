@@ -24,7 +24,7 @@ const onboarding = usePartnerOnboarding(inject('team') as any)
 const partnerOnboardingSteps = [
 	{
 		id: 0,
-		title: 'Frappe partnerships',
+		title: 'thinkNXG partnerships',
 		component: FrappePartnerships,
 	},
 	{
@@ -198,7 +198,7 @@ watch(
 					>
 						<Button
 							variant="outline"
-							link="https://docs.frappe.io/partner-guide/why-partner"
+							link="https://docs.thinknxg.com/thinknxgcloud"
 							>Learn more</Button
 						>
 						<div class="flex items-center gap-2">

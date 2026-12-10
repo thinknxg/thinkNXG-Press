@@ -20,8 +20,12 @@
 							<p>It looks like something went wrong!</p>
 							<p class="">
 								Contact
-								<a href="mailto:support@frappe.io" class="underline">
-									support@frappe.io
+								<a
+									href="https://thinknxg.com/thinkdesk"
+									target="_blank"
+									class="underline"
+								>
+									thinkNXG Support
 								</a>
 								to resolve the issue
 							</p>
@@ -184,7 +188,7 @@ export default {
 		currentHelpText() {
 			const defaultHelpTexts = [
 				'Find anything with the Awesome bar',
-				'All Frappe apps are open-source',
+				'All thinkNXG apps are open-source',
 				'You can install more apps later',
 			]
 

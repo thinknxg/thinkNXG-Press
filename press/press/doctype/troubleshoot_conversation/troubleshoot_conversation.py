@@ -348,7 +348,7 @@ class TroubleshootConversation(Document):
 		# The window setting leaves no room even for the prompts and tools: only staff can fix that
 		if estimate_tokens([self.system_message(), {"role": "user", "content": question}], tools) > limit:
 			frappe.throw(
-				"Troubleshoot can't take questions right now. Contact Frappe Cloud support, and we'll fix it."
+				"Troubleshoot can't take questions right now. Contact thinkNXG Cloud support, and we'll fix it."
 			)
 		frappe.throw(CHAT_TOO_LONG_FOR_QUESTION)
 

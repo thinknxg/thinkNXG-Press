@@ -236,7 +236,7 @@
 						>
 							If the region you're looking for isn't available, please follow
 							<a
-								href="https://docs.frappe.io/cloud/site/site-migrations/move-site-to-different-region"
+								href="https://docs.thinknxg.com/thinknxgcloud/site/site-migrations/move-site-to-different-region"
 								target="_blank"
 								class="underline"
 								>this documentation</a
@@ -558,13 +558,13 @@ export default {
 			return this.selectedServerToMoveTo || this.$site?.doc?.server
 		},
 		storageAddonsDocUrl() {
-			return 'https://docs.frappe.io/cloud/storage-addons'
+			return 'https://docs.thinknxg.com/thinknxgcloud/storage-addons'
 		},
 		cleanupServerDocUrl() {
-			return 'https://docs.frappe.io/cloud/storage-addons#how-to-force-cleanup-unused-files'
+			return 'https://docs.thinknxg.com/thinknxgcloud/storage-addons#how-to-force-cleanup-unused-files'
 		},
 		purgeBinlogsDocUrl() {
-			return 'https://docs.frappe.io/cloud/database-server-actions#view-purge-binlogs'
+			return 'https://docs.thinknxg.com/thinknxgcloud/database-server-actions#view-purge-binlogs'
 		},
 		migrationRequestLoading() {
 			return (
@@ -661,7 +661,7 @@ export default {
 				(e) => e.name === this.selectedRegion,
 			)
 			if (!region?.inbound_ip) return ''
-			return `This site has custom domains pointing to an A record. After the migration, update them to <strong>${region.inbound_ip}</strong>, or switch them to a CNAME record pointing to <strong>${this.site}</strong>. Until then those domains will not resolve. <a href="https://docs.frappe.io/cloud/sites/custom-domains" target="_blank" class="underline">Read more</a>`
+			return `This site has custom domains pointing to an A record. After the migration, update them to <strong>${region.inbound_ip}</strong>, or switch them to a CNAME record pointing to <strong>${this.site}</strong>. Until then those domains will not resolve. <a href="https://docs.thinknxg.com/thinknxgcloud/sites/custom-domains" target="_blank" class="underline">Read more</a>`
 		},
 		warningMessage() {
 			return {

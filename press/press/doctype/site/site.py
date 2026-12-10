@@ -147,7 +147,7 @@ ARCHIVE_AFTER_SUSPEND_DAYS = 21
 SHARED_SERVER_MOVE_COOLDOWN_DAYS = 60
 NOTIFY_BEFORE_ARCHIVAL_DAYS = 2
 CREATION_FAILURE_RETENTION_DAYS = 14
-PRIVATE_BENCH_DOC = "https://docs.frappe.io/cloud/sites/move-site-to-private-bench"
+PRIVATE_BENCH_DOC = "https://docs.thinknxg.com/thinknxgcloud/sites/move-site-to-private-bench"
 SERVER_SCRIPT_DISABLED_VERSION = (
 	15  # version from which server scripts were disabled on public benches. No longer set in site
 )
@@ -523,7 +523,7 @@ class Site(Document, TagHelpers):
 
 		return {
 			# every scheduled archival runs as Administrator, which means nothing to a customer
-			"archived_by": "Frappe Cloud" if activity.owner == "Administrator" else activity.owner,
+			"archived_by": "thinkNXG Cloud" if activity.owner == "Administrator" else activity.owner,
 			"archived_on": activity.creation,
 			"reason": activity.reason,
 		}
@@ -623,13 +623,13 @@ class Site(Document, TagHelpers):
 			and frappe.db.get_value("Bench", self.bench, "status", for_update=True) == "Archived"
 		):
 			frappe.throw(
-				f"Bench {self.bench} is in an inactive state. Please <a style='text-decoration: underline;' href='https://docs.frappe.io/cloud/benches/create-new'>deploy a new bench</a> to perform these actions or reach out to the support team for help with 'Broken' bench."
+				f"Bench {self.bench} is in an inactive state. Please <a style='text-decoration: underline;' href='https://docs.thinknxg.com/thinknxgcloud/benches/create-new'>deploy a new bench</a> to perform these actions or reach out to the support team for help with 'Broken' bench."
 			)
 
 		bench_group = frappe.db.get_value("Bench", self.bench, "group")
 		if bench_group != self.group:
 			frappe.throw(
-				f"{self.name} does not seem to belong to Bench release group <b>{bench_group}</b>. Please <a style='text-decoration: underline;' href='https://docs.frappe.io/cloud/sites/creating-a-new-site'>create a site</a> on the bench group <b>{self.group}</b>."
+				f"{self.name} does not seem to belong to Bench release group <b>{bench_group}</b>. Please <a style='text-decoration: underline;' href='https://docs.thinknxg.com/thinknxgcloud/sites/creating-a-new-site'>create a site</a> on the bench group <b>{self.group}</b>."
 			)
 
 		bench_server = frappe.db.get_value("Bench", self.bench, "server")
@@ -644,7 +644,7 @@ class Site(Document, TagHelpers):
 		for app in self.apps:
 			if not find(bench_apps, lambda x: x.app == app.app):
 				frappe.throw(
-					f"App {app.app} is not available on Bench {self.bench}. Please <a href='https://docs.frappe.io/cloud/installing-an-app#bench-group'> add {app.app} to Bench Group</a> and trigger a new deploy."
+					f"App {app.app} is not available on Bench {self.bench}. Please <a href='https://docs.thinknxg.com/thinknxgcloud/installing-an-app#bench-group'> add {app.app} to Bench Group</a> and trigger a new deploy."
 				)
 
 		if self.apps[0].app != "frappe":
@@ -1933,7 +1933,7 @@ class Site(Document, TagHelpers):
 	def check_fatal_site_update(self):
 		if self.fatal_site_update:
 			frappe.throw(
-				"Site has encountered a fatal error during last update. Please open a ticket on our <a href='https://support.frappe.io' class='underline'> support portal </a> with the error details to resolve the issue.",
+				"Site has encountered a fatal error during last update. Please open a ticket on our <a href='https://thinknxg.com/thinkdesk' class='underline'> support portal </a> with the error details to resolve the issue.",
 			)
 
 	@dashboard_whitelist()
@@ -2612,12 +2612,12 @@ class Site(Document, TagHelpers):
 				frappe.throw(f"User {user} does not exist in the site", frappe.ValidationError)  # nosemgrep
 			elif "certificate has expired" in str(e):
 				frappe.throw(
-					f"SSL certificate for the {self.name} has expired. Please reach out to us at <a href='https://support.frappe.io/'>support.frappe.io</a> if it is not automatically generated in a few minutes.",
+					f"SSL certificate for the {self.name} has expired. Please reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a> if it is not automatically generated in a few minutes.",
 					frappe.ValidationError,
 				)
 			elif "no space left on device" in str(e):
 				frappe.throw(
-					"The site is unresponsive due to no storage left on the server. Please contact <a href='https://support.frappe.io/'>support.frappe.io</a>.",
+					"The site is unresponsive due to no storage left on the server. Please contact <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>.",
 					frappe.ValidationError,
 				)
 			elif frappe.db.exists(
@@ -2835,7 +2835,7 @@ class Site(Document, TagHelpers):
 			"doctype": "Webhook",
 			"webhook_doctype": "User",
 			"enabled": 1,
-			"request_url": "https://frappecloud.com/api/method/press.api.site_login.sync_product_site_user",
+			"request_url": "https://thinknxgcloud.com/api/method/press.api.site_login.sync_product_site_user",
 			"request_method": "POST",
 			"request_structure": "JSON",
 			"webhook_json": """{ "user_info": { "email": "{{doc.email}}", "enabled": "{{doc.enabled}}" } }""",
@@ -2848,16 +2848,16 @@ class Site(Document, TagHelpers):
 
 		webhook_data = [
 			{
-				"name": "Sync User records with Frappe Cloud on create",
+				"name": "Sync User records with thinkNXG Cloud on create",
 				"webhook_docevent": "after_insert",
 			},
 			{
-				"name": "Sync User records with Frappe Cloud on update",
+				"name": "Sync User records with thinkNXG Cloud on update",
 				"webhook_docevent": "on_update",
 				"condition": """doc.has_value_changed("enabled")""",
 			},
 			{
-				"name": "Sync User records with Frappe Cloud on delete",
+				"name": "Sync User records with thinkNXG Cloud on delete",
 				"webhook_docevent": "on_trash",
 			},
 		]
@@ -3046,7 +3046,7 @@ class Site(Document, TagHelpers):
 			and self.is_this_version_or_above(SERVER_SCRIPT_DISABLED_VERSION)
 		):
 			frappe.throw(
-				f"You <a class='underline' href='https://docs.frappe.io/cloud/enable-server-script'>cannot enable server scripts</a> on public benches. Please move to a <a class='underline' href='{PRIVATE_BENCH_DOC}'>private bench</a>."
+				f"You <a class='underline' href='https://docs.thinknxg.com/thinknxgcloud/enable-server-script'>cannot enable server scripts</a> on public benches. Please move to a <a class='underline' href='{PRIVATE_BENCH_DOC}'>private bench</a>."
 			)
 
 	def validate_encryption_key(self, key: str, value: Any):
@@ -3060,14 +3060,14 @@ class Site(Document, TagHelpers):
 		except (ValueError, InvalidToken):
 			frappe.throw(
 				_(
-					"This is not a valid encryption key. Please copy it exactly. Check <a href='https://docs.frappe.io/cloud/sites/migrate-an-existing-site#encryption-key' class='underline' target='_blank'>this document</a> if you have lost the encryption key."
+					"This is not a valid encryption key. Please copy it exactly. Check <a href='https://docs.thinknxg.com/thinknxgcloud/sites/migrate-an-existing-site#encryption-key' class='underline' target='_blank'>this document</a> if you have lost the encryption key."
 				)
 			)
 
 	def disallow_developer_mode(self, key: str):
 		if key == "developer_mode":
 			frappe.throw(
-				"You shouldn't enable developer mode on Frappe Cloud as your changes won't persist. Consider using a custom app instead. Read more <a href='https://docs.frappe.io/cloud/sites/site-config#why-cant-i-enable-developer-mode' class='underline' target='_blank'>here</a>."
+				"You shouldn't enable developer mode on thinkNXG Cloud as your changes won't persist. Consider using a custom app instead. Read more <a href='https://docs.thinknxg.com/thinknxgcloud/sites/site-config#why-cant-i-enable-developer-mode' class='underline' target='_blank'>here</a>."
 			)
 
 	@dashboard_whitelist()
@@ -3131,7 +3131,7 @@ class Site(Document, TagHelpers):
 
 	def delete_multiple_config(self, keys: list[str]):
 		# relies on self._keys_removed_in_last_update in self.validate
-		# used by https://frappecloud.com/app/marketplace-app/email_delivery_service
+		# used by https://thinknxgcloud.com/app/marketplace-app/email_delivery_service
 		config_list: list[dict] = []
 		for row in self.configuration:
 			config = {}
@@ -3714,7 +3714,7 @@ class Site(Document, TagHelpers):
 
 		if not bench:
 			frappe.throw(
-				f"No active bench available for group {self.group} on server {self.server}. Please contact us at <a class='underline' href='https://support.frappe.io'>support.frappe.io</a>."
+				f"No active bench available for group {self.group} on server {self.server}. Please contact us at <a class='underline' href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>."
 			)
 
 		self.bench = bench.name
@@ -3768,7 +3768,7 @@ class Site(Document, TagHelpers):
 		benches = self._get_benches_for_(proxy_servers, release_group_names, host_on_shared_server)
 		if len(benches) == 0:
 			frappe.throw(
-				"No bench is available to deploy this site, please deploy a new bench or reach out to us at <a href='https://support.frappe.io'>support.frappe.io</a>"
+				"No bench is available to deploy this site, please deploy a new bench or reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>"
 			)
 			return
 
@@ -4414,7 +4414,7 @@ class Site(Document, TagHelpers):
 
 		if bench == self.bench:
 			frappe.throw(
-				"Use <b>Archive Site</b> action to remove site from current bench. Please refer to this <a href='https://docs.frappe.io/cloud/sites/drop-delete-your-site'>documentation</a> for <i>help with Archiving site</i>."
+				"Use <b>Archive Site</b> action to remove site from current bench. Please refer to this <a href='https://docs.thinknxg.com/thinknxgcloud/sites/drop-delete-your-site'>documentation</a> for <i>help with Archiving site</i>."
 			)
 
 		# Mimic archive_site method in the agent.py
@@ -4760,7 +4760,7 @@ class Site(Document, TagHelpers):
 	):
 		if (not self.is_binlog_indexing_enabled()) or (self.is_binlog_indexer_running()):
 			frappe.throw(
-				"Binlog indexing service is not enabled or in maintenance. Please try again later or reach out to us at <a class='underline' href='https://docs.frappe.io/cloud/sites/drop-delete-your-site'>support.frappe.io</a>."
+				"Binlog indexing service is not enabled or in maintenance. Please try again later or reach out to us at <a class='underline' href='https://docs.thinknxg.com/thinknxgcloud/sites/drop-delete-your-site'>thinknxg.com/thinkdesk</a>."
 			)
 
 		if start >= end:
@@ -5959,7 +5959,7 @@ def prepare_site(site: str, subdomain: str | None = None) -> dict:
 	)
 	if not backups:
 		frappe.throw(
-			"Backup Files not found. Please reach out to us at <a href='https://support.frappe.io'>support.frappe.io</a>"
+			"Backup Files not found. Please reach out to us at <a href='https://thinknxg.com/thinkdesk'>thinknxg.com/thinkdesk</a>"
 		)
 	backup = frappe.get_doc("Site Backup", backups[0])
 
@@ -6348,7 +6348,7 @@ def teams_with_sites_nearing_storage_limits(threshold: int) -> dict[str, list[fr
 
 def notify_teams_nearing_storage_limits(
 	threshold: int = 100,
-	action_url: str = "https://cloud.frappe.io/dashboard",
+	action_url: str = "https://thinknxgcloud.com/dashboard",
 	duplicate_window_days: int = 3,
 	verbose: bool = False,
 ):

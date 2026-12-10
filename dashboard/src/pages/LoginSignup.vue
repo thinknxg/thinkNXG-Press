@@ -307,7 +307,7 @@
 								</span>
 								<a
 									class="text-ink-gray-9 underline hover:text-ink-gray-7"
-									href="https://frappecloud.com/policies"
+									href="https://thinknxg.com/terms"
 								>
 									Terms & Policies
 								</a>
@@ -390,7 +390,7 @@
 								</span>
 								<a
 									class="text-base font-normal text-ink-gray-9 underline hover:text-ink-gray-7"
-									href="https://frappecloud.com/policies"
+									href="https://thinknxg.com/terms"
 								>
 									Terms & Policies
 								</a>
@@ -530,7 +530,7 @@ export default {
 							You are not part of an active team<br/>
 							<span class="text-sm text-ink-gray-8">
 								If the issue persists, please contact
-								<a href="https://support.frappe.io" class="font-medium underline" target="_blank" rel="noopener noreferrer">
+								<a href="https://thinknxg.com/thinkdesk" class="font-medium underline" target="_blank" rel="noopener noreferrer">
 									support.
 								</a>
 							</span>
@@ -968,18 +968,18 @@ export default {
 			} else if (this.otpRequested) {
 				return 'Verify your email address';
 			} else if (this.isLogin) {
-				return 'Log in to your Frappe Cloud account';
+				return 'Log in to your thinkNXG Cloud account';
 			}
-			return 'Signup to your Frappe Cloud account';
+			return 'Signup to your thinkNXG Cloud account';
 		},
 		subtitle() {
 			if (this.hasForgotPassword) {
 				return 'Enter your email address to reset your password';
 			} else if (this.isLogin) {
-				return 'Get started and explore the easiest way to use all Frappe apps';
+				return 'Get started and explore the easiest way to use all thinkNXG apps';
 			}
 
-			return 'Hosting platform for Frappe apps';
+			return 'Hosting platform for thinkNXG apps';
 		},
 	},
 };

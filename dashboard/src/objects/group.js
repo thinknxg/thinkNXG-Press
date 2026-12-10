@@ -192,7 +192,7 @@ export default {
 										h(
 											'a',
 											{
-												href: 'https://docs.frappe.io/cloud/faq/app-installation-issue',
+												href: 'https://docs.thinknxg.com/thinknxgcloud/faq/app-installation-issue',
 												target: '_blank',
 											},
 											[h(icon('help-circle', 'w-3 h-3'), {})],

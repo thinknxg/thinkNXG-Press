@@ -326,7 +326,20 @@
 		"wazuh_indexer_username",
 		"wazuh_indexer_password",
 		"dashboard_tab",
-		"latest_blog_url"
+		"latest_blog_url",
+		"branding_tab",
+		"branding_section",
+		"brand_cloud_name",
+		"brand_framework_name",
+		"column_break_branding",
+		"brand_docs_base_url",
+		"brand_support_url",
+		"repository_sources_section",
+		"default_github_organization",
+		"framework_repository_url",
+		"framework_branch",
+		"column_break_repository_sources",
+		"trusted_repository_owners"
 	],
 	"fields": [
 		{
@@ -2029,7 +2042,7 @@
 			"fieldname": "troubleshoot_base_url",
 			"fieldtype": "Data",
 			"label": "Base URL",
-			"description": "The endpoint the provider's SDK calls, such as a Frappe Cloud v2 inference URL"
+			"description": "The endpoint the provider's SDK calls, such as a thinkNXG Cloud v2 inference URL"
 		},
 		{
 			"fieldname": "column_break_troubleshoot",
@@ -2059,7 +2072,7 @@
 			"description": "Where Troubleshoot files the support tickets that users create from its drafts"
 		},
 		{
-			"default": "https://support.frappe.io",
+			"description": "Base URL of your Helpdesk (thinkDesk) site, for example https://support.example.com",
 			"fieldname": "helpdesk_url",
 			"fieldtype": "Data",
 			"label": "URL"
@@ -2077,11 +2090,88 @@
 			"fieldname": "helpdesk_api_secret",
 			"fieldtype": "Password",
 			"label": "API Secret"
+		},
+		{
+			"fieldname": "branding_tab",
+			"fieldtype": "Tab Break",
+			"label": "Branding"
+		},
+		{
+			"fieldname": "branding_section",
+			"fieldtype": "Section Break",
+			"label": "Branding",
+			"description": "Names and links shown to users. Leave a field empty to use the thinkNXG default."
+		},
+		{
+			"fieldname": "brand_cloud_name",
+			"fieldtype": "Data",
+			"label": "Cloud Platform Name",
+			"default": "thinkNXG Cloud"
+		},
+		{
+			"fieldname": "brand_framework_name",
+			"fieldtype": "Data",
+			"label": "Framework Name",
+			"default": "thinkNXG"
+		},
+		{
+			"fieldname": "column_break_branding",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "brand_docs_base_url",
+			"fieldtype": "Data",
+			"label": "Documentation Base URL",
+			"options": "URL",
+			"default": "https://docs.thinknxg.com/thinknxgcloud"
+		},
+		{
+			"fieldname": "brand_support_url",
+			"fieldtype": "Data",
+			"label": "Support URL",
+			"options": "URL",
+			"default": "https://thinknxg.com/thinkdesk"
+		},
+		{
+			"fieldname": "repository_sources_section",
+			"fieldtype": "Section Break",
+			"label": "Repository Sources"
+		},
+		{
+			"fieldname": "default_github_organization",
+			"fieldtype": "Data",
+			"label": "Default GitHub Organization",
+			"default": "thinknxg",
+			"description": "Preferred owner for framework and marketplace app sources. Apps from other organizations stay installable."
+		},
+		{
+			"fieldname": "framework_repository_url",
+			"fieldtype": "Data",
+			"label": "Framework Repository URL",
+			"options": "URL",
+			"default": "https://github.com/thinknxg/thinkNXG"
+		},
+		{
+			"fieldname": "framework_branch",
+			"fieldtype": "Data",
+			"label": "Framework Branch",
+			"default": "version-16"
+		},
+		{
+			"fieldname": "column_break_repository_sources",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "trusted_repository_owners",
+			"fieldtype": "Small Text",
+			"label": "Trusted Repository Owners",
+			"default": "thinknxg\nfrappe",
+			"description": "One GitHub owner per line. Apps from these owners get the same version compatibility checks as public apps."
 		}
 	],
 	"issingle": 1,
 	"links": [],
-	"modified": "2026-12-09 20:00:00.000000",
+	"modified": "2026-12-10 23:59:00.000000",
 	"modified_by": "Administrator",
 	"module": "Press",
 	"name": "Press Settings",

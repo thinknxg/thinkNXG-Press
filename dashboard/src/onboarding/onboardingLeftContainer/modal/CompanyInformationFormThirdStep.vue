@@ -36,7 +36,7 @@ const errors = computed(() => {
 	}
 })
 
-const PARTNERSHIP_AGREEMENT_LINK = 'https://frappe.io/partners/terms'
+const PARTNERSHIP_AGREEMENT_LINK = 'https://thinknxg.com/terms'
 const documentFileTypes = ['application/pdf', 'image/*']
 const logoFileTypes = ['image/*']
 const incorporationCertificateHelp =
