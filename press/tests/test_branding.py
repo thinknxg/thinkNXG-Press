@@ -83,3 +83,9 @@ class TestBranding(FrappeTestCase):
 		]
 		ordered = [source.repository_owner for source in branding.sort_sources_by_preferred_owner(sources)]
 		self.assertEqual(ordered, ["thinknxg", "frappe", "acme"])
+
+
+class TestProxyServerHeaders(FrappeTestCase):
+	def test_new_and_legacy_agent_headers_are_both_ours(self):
+		self.assertIn("thinkNXG Cloud", branding.PROXY_SERVER_HEADERS)
+		self.assertIn("Frappe Cloud", branding.PROXY_SERVER_HEADERS)

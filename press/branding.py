@@ -13,6 +13,11 @@ import frappe
 
 PRODUCT_NAME = "thinkNXG Press"
 CLOUD_NAME = "thinkNXG Cloud"
+
+# `Server` header values that thinkNXG Agent's nginx proxies send. A domain whose
+# response carries one of these points straight at us (not through a CDN).
+# "Frappe Cloud" stays for proxies still running an older Agent.
+PROXY_SERVER_HEADERS = (CLOUD_NAME, "Frappe Cloud")
 FRAMEWORK_NAME = "thinkNXG"
 FRAMEWORK_TITLE = "thinkNXG Framework"
 ERP_NAME = "thinkNXG ERP"

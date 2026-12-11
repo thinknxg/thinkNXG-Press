@@ -11,6 +11,7 @@ from dns.resolver import NoAnswer, Resolver
 from frappe.core.utils import find
 from frappe.utils.caching import redis_cache
 
+from press.branding import PROXY_SERVER_HEADERS
 from press.exceptions import (
 	AAAARecordExists,
 	ConflictingCAARecord,
@@ -320,7 +321,7 @@ def check_domain_proxied(domain) -> str | None:
 		)
 		raise DNSValidationError from e
 	else:
-		if (server := res.headers.get("server")) not in ("Frappe Cloud", None):  # eg: cloudflare
+		if (server := res.headers.get("server")) not in (*PROXY_SERVER_HEADERS, None):  # eg: cloudflare
 			return server
 		return None
 
