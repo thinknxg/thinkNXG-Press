@@ -135,7 +135,7 @@
 					this support included. No separate contract is needed.
 				</p>
 			</div>
-			<Button label="Compare plans" link="https://frappe.io/enterprise" />
+			<Button label="Compare plans" link="https://thinknxg.com/enterprise" />
 		</div>
 		<ContactSalesDialog
 			v-if="contactPlan"
