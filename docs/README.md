@@ -2,7 +2,7 @@
 
 Internal documentation for Frappe Cloud, built with
 [VitePress](https://vitepress.dev). These pages explain how the code works.
-User documentation lives at [docs.frappe.io/cloud](https://docs.frappe.io/cloud).
+User documentation lives at [docs.thinknxg.com/thinknxgcloud](https://docs.thinknxg.com/thinknxgcloud).
 
 - `architecture/` — how the parts of Frappe Cloud fit together
 - `code/` — one directory for each area: agent, guards, site update, testing, webhook

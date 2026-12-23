@@ -29,11 +29,18 @@ class TroubleshootSettings(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+		from press.press.doctype.troubleshoot_consent_release.troubleshoot_consent_release import (
+			TroubleshootConsentRelease,
+		)
+
 		cached_input_token_price: DF.Float
 		consent_notice: DF.LongText
+		consent_releases: DF.Table[TroubleshootConsentRelease]
+		consent_updated: DF.Datetime | None
 		consent_version: DF.Int
 		final_round_prompt: DF.LongText
 		input_token_price: DF.Float
+		min_monthly_allowance: DF.Float
 		monthly_limit_percent: DF.Percent
 		output_token_price: DF.Float
 		press_map_prompt: DF.LongText
@@ -47,6 +54,7 @@ class TroubleshootSettings(Document):
 		# Consent is to a version of the notice; a changed notice asks everyone again
 		if self.has_value_changed("consent_notice"):
 			self.consent_version = (self.consent_version or 0) + 1
+			self.consent_updated = frappe.utils.now_datetime()
 
 
 def check_settings():
