@@ -10,6 +10,18 @@
 				</h1>
 			</div>
 
+			<p
+				v-if="!consent.error && consent.releases.length"
+				class="flex items-start gap-2 rounded-md bg-surface-blue-2 px-3 py-2 text-sm leading-5 text-ink-gray-8"
+				title="New since you last agreed to this notice"
+			>
+				<LucideSparkles class="mt-0.5 size-4 shrink-0 text-ink-blue-3" />
+				<span>
+					<span class="font-medium">New:</span>
+					{{ consent.releases.join(' · ') }}
+				</span>
+			</p>
+
 			<p v-if="consent.error" class="text-p-base text-ink-red-4">
 				{{ consent.error }}
 			</p>
@@ -19,7 +31,8 @@
 				v-html="html"
 			/>
 
-			<div v-if="!consent.error" class="flex justify-end gap-2">
+			<div v-if="!consent.error" class="flex items-center gap-2">
+				<span class="mr-auto text-sm text-ink-gray-5">{{ updated }}</span>
 				<Button @click="router.push('/')">Not now</Button>
 				<Button variant="solid" :loading="agreeing" @click="agree">
 					I agree
@@ -34,12 +47,13 @@ import { Button } from 'frappe-ui'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { agreeToConsent, consent, loadConsent } from './consent'
+import { agreeToConsent, consent, loadConsent, noticeUpdated } from './consent'
 import { renderMarkdown } from './markdown'
 
 const router = useRouter()
 const agreeing = ref(false)
 const html = computed(() => renderMarkdown(consent.notice))
+const updated = computed(() => noticeUpdated(consent.updated))
 
 async function agree() {
 	agreeing.value = true

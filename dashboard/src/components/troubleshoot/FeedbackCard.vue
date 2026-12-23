@@ -7,7 +7,7 @@
 	>
 		<section
 			v-if="visible"
-			class="w-full rounded-xl sm:w-80 border border-outline-gray-2 bg-surface-white p-4 shadow-2xl"
+			class="rounded-lg border border-outline-gray-2 p-4"
 			aria-label="Rate this chat"
 		>
 			<div class="flex items-center gap-3">
@@ -91,7 +91,6 @@ import { toast } from 'vue-sonner'
 import type { Conversation } from './conversation'
 
 const props = defineProps<{ conversation: Conversation }>()
-
 const LABELS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
 const THANKS_MS = 2500
 

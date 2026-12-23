@@ -27,6 +27,7 @@
 		"invoicing_section",
 		"invoicing_column",
 		"gst_percentage",
+		"gst_home_state",
 		"npo_discount",
 		"autoscale_discount",
 		"column_break_qfwx",
@@ -52,6 +53,13 @@
 		"column_break_123",
 		"razorpay_key_secret",
 		"razorpay_max_order_amount_inr",
+		"bank_transfer_section",
+		"bank_account_name",
+		"bank_name",
+		"bank_branch",
+		"column_break_bank_transfer",
+		"bank_account_number",
+		"bank_ifsc_code",
 		"erpnext_authentication",
 		"erpnext_url",
 		"erpnext_api_key",
@@ -112,6 +120,11 @@
 		"clone_directory",
 		"build_directory",
 		"build_server",
+		"use_live_load_build_scheduler",
+		"build_io_threshold",
+		"build_cpu_threshold",
+		"build_memory_threshold",
+		"build_ramp_window",
 		"minimum_rebuild_memory",
 		"new_bench_concurrency_limit",
 		"column_break_66",
@@ -154,12 +167,6 @@
 		"standby_queue_size",
 		"cleanup_standby_site_pool",
 		"integrations_tab",
-		"telegram_section",
-		"telegram_chat_id",
-		"column_break_65",
-		"telegram_bot_token",
-		"telegram_webhook_secret",
-		"set_telegram_webhook",
 		"mailgun_settings_section",
 		"mailgun_api_key",
 		"mailgun_webhook_signing_key",
@@ -269,12 +276,9 @@
 		"monitor_server",
 		"monitor_token",
 		"press_monitoring_password",
-		"send_telegram_notifications",
 		"column_break_jlzi",
 		"log_server",
 		"anthropic_api_key",
-		"telegram_alert_chat_id",
-		"telegram_alerts_chat_group",
 		"send_email_notifications",
 		"email_recipients",
 		"section_break_nloq",
@@ -473,6 +477,41 @@
 			"fieldname": "razorpay_max_order_amount_inr",
 			"fieldtype": "Currency",
 			"label": "Razorpay Max Order Amount (INR)"
+		},
+		{
+			"description": "Shown to INR customers who pay an Enterprise contract by NEFT/RTGS",
+			"fieldname": "bank_transfer_section",
+			"fieldtype": "Section Break",
+			"label": "Bank Transfer"
+		},
+		{
+			"fieldname": "bank_account_name",
+			"fieldtype": "Data",
+			"label": "Account Name"
+		},
+		{
+			"fieldname": "bank_name",
+			"fieldtype": "Data",
+			"label": "Bank Name"
+		},
+		{
+			"fieldname": "bank_branch",
+			"fieldtype": "Data",
+			"label": "Branch"
+		},
+		{
+			"fieldname": "column_break_bank_transfer",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "bank_account_number",
+			"fieldtype": "Data",
+			"label": "Account Number"
+		},
+		{
+			"fieldname": "bank_ifsc_code",
+			"fieldtype": "Data",
+			"label": "IFSC Code"
 		},
 		{
 			"collapsible": 1,
@@ -866,36 +905,6 @@
 			"label": "Integrations"
 		},
 		{
-			"fieldname": "telegram_section",
-			"fieldtype": "Section Break",
-			"label": "Telegram"
-		},
-		{
-			"fieldname": "telegram_chat_id",
-			"fieldtype": "Data",
-			"label": "Telegram Chat ID"
-		},
-		{
-			"fieldname": "column_break_65",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "telegram_bot_token",
-			"fieldtype": "Password",
-			"label": "Telegram Bot Token"
-		},
-		{
-			"fieldname": "telegram_webhook_secret",
-			"fieldtype": "Password",
-			"label": "Telegram Webhook Secret",
-			"read_only": 1
-		},
-		{
-			"fieldname": "set_telegram_webhook",
-			"fieldtype": "Button",
-			"label": "Set Telegram Webhook"
-		},
-		{
 			"fieldname": "mailgun_settings_section",
 			"fieldtype": "Section Break",
 			"label": "Mailgun"
@@ -1103,11 +1112,6 @@
 			"label": "Monitoring"
 		},
 		{
-			"fieldname": "telegram_alert_chat_id",
-			"fieldtype": "Data",
-			"label": "Telegram Alert Chat ID"
-		},
-		{
 			"fieldname": "monitor_server",
 			"fieldtype": "Link",
 			"label": "Monitor Server",
@@ -1166,12 +1170,6 @@
 			"fieldname": "app_include_script",
 			"fieldtype": "Data",
 			"label": "App Include Script"
-		},
-		{
-			"fieldname": "telegram_alerts_chat_group",
-			"fieldtype": "Link",
-			"label": "Telegram Alerts Chat Group",
-			"options": "Telegram Group"
 		},
 		{
 			"default": "0",
@@ -1271,6 +1269,12 @@
 			"fieldname": "gst_percentage",
 			"fieldtype": "Float",
 			"label": "GST Percentage"
+		},
+		{
+			"description": "The state of our GST registration. Use the full state name, as listed in the billing form. Customers in this state see CGST and SGST, others see IGST. Leave empty to show plain GST.",
+			"fieldname": "gst_home_state",
+			"fieldtype": "Data",
+			"label": "GST Home State"
 		},
 		{
 			"fieldname": "column_break_tcmy",
@@ -1376,6 +1380,38 @@
 			"fieldtype": "Link",
 			"label": "Build Server",
 			"options": "Server"
+		},
+		{
+			"default": "0",
+			"description": "Send builds to the build server with the most free I/O, CPU and memory, read live from its agent",
+			"fieldname": "use_live_load_build_scheduler",
+			"fieldtype": "Check",
+			"label": "Use Live Load Build Scheduler"
+		},
+		{
+			"default": "0.8",
+			"fieldname": "build_io_threshold",
+			"fieldtype": "Float",
+			"label": "Build I/O Threshold"
+		},
+		{
+			"default": "0.85",
+			"fieldname": "build_cpu_threshold",
+			"fieldtype": "Float",
+			"label": "Build CPU Threshold"
+		},
+		{
+			"default": "0.85",
+			"fieldname": "build_memory_threshold",
+			"fieldtype": "Float",
+			"label": "Build Memory Threshold"
+		},
+		{
+			"default": "2",
+			"description": "A build started within this many minutes is still uploading its context, so its server looks less busy than it is",
+			"fieldname": "build_ramp_window",
+			"fieldtype": "Int",
+			"label": "Build Ramp Window (Minutes)"
 		},
 		{
 			"default": "10",
@@ -1535,12 +1571,6 @@
 			"fieldname": "max_concurrent_physical_restorations",
 			"fieldtype": "Int",
 			"label": "Max Concurrent Physical Restorations"
-		},
-		{
-			"default": "1",
-			"fieldname": "send_telegram_notifications",
-			"fieldtype": "Check",
-			"label": "Send Telegram Notifications"
 		},
 		{
 			"fieldname": "column_break_jlzi",
@@ -2081,7 +2111,7 @@
 	],
 	"issingle": 1,
 	"links": [],
-	"modified": "2026-12-09 20:00:00.000000",
+	"modified": "2026-12-22 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Press",
 	"name": "Press Settings",
