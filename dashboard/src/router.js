@@ -47,12 +47,6 @@ let router = createRouter({
 			meta: { isLoginPage: true, title: 'Sign Up' },
 		},
 		{
-			path: '/site-login',
-			name: 'Site Login',
-			component: () => import('./pages/SiteLogin.vue'),
-			meta: { hideSidebar: true, title: 'Site Login' },
-		},
-		{
 			path: '/setup-account/:requestKey/:joinRequest?',
 			name: 'Setup Account',
 			component: () => import('./pages/SetupAccount.vue'),
@@ -249,6 +243,19 @@ let router = createRouter({
 					meta: { title: 'UPI Autopay' },
 				},
 			],
+		},
+		{
+			name: 'Enterprise Application Support',
+			path: '/enterprise-support',
+			component: () => import('./pages/EnterpriseContract.vue'),
+			meta: { title: 'Enterprise Application Support' },
+		},
+		{
+			name: 'Contract',
+			path: '/enterprise-support/:name',
+			component: () => import('./pages/EnterpriseContractDetail.vue'),
+			props: true,
+			meta: { title: 'Contract' },
 		},
 		{
 			path: '/settings',
@@ -657,17 +664,6 @@ router.beforeEach(async (to, from, next) => {
 		let onboardingComplete = $team.doc.onboarding.complete
 		let defaultRoute = 'Site List'
 
-		// identify user in posthog
-		if (window.posthog?.__loaded) {
-			try {
-				window.posthog.identify($team.doc.user, {
-					app: 'frappe_cloud',
-				})
-			} catch (e) {
-				console.error(e)
-			}
-		}
-
 		// if team owner/admin enforce 2fa and user has not enabled 2fa, redirect to enable 2fa
 		const Enable2FARoute = 'Enable2FA'
 		if (
@@ -760,9 +756,7 @@ router.beforeEach(async (to, from, next) => {
 		if (goingToLoginPage) {
 			next()
 		} else {
-			if (to.name == 'Site Login') {
-				next()
-			} else if (!hasTeamPrivileges) {
+			if (!hasTeamPrivileges) {
 				logoutWithTeamError()
 			} else {
 				next({ name: 'Login', query: { redirect: to.href } })
